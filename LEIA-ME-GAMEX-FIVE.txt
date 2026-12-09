@@ -1,0 +1,31 @@
+# GAMEX FIVE 1.3 — Interface Dinâmica & Blindagem de Segurança
+
+Pacote completo e atualizado do aplicativo da liga privada N Squad.
+
+## Arquivos do projeto
+- `index.html`: interface dinâmica esportiva, estúdio visual de configurações, modais personalizados e validações de segurança.
+- `sw.js`: Service Worker endurecido (`gamex-five-shell-v1-3-sec`) com cache restrito apenas aos arquivos estáticos locais.
+- `capacitor.config.json`: configuração Capacitor/Android com HTTPS obrigatório (`cleartext: false`), bloqueio de conteúdo misto e depuração desativada em produção.
+- `package.json`: dependências fixadas na versão 6.2.1 e script `security:audit`.
+- `manifest.webmanifest`: manifesto PWA completo.
+- `icon.svg`: emblema vetorial esportivo G5.
+- `.github/workflows/android.yml`: pipeline com permissões mínimas (`contents: read`), injeção de `network_security_config.xml` no Android e suporte a assinatura `release` via Secrets.
+
+## Melhorias de Interface (v1.3)
+- Painel principal dinâmico com banner esportivo em gradiente, indicadores rápidos do jogador logado (Posição, Pontos e Partidas), barras de progresso proporcionais no ranking, medalhas de pódio (🥇🥈🥉) e avatares com iniciais.
+- Novo **Estúdio de Personalização** (substituindo a lista simples de selects):
+  - Cartões visuais organizados por categoria.
+  - Botões em pílula para Tema (Claro, Escuro, Automático), Estilo de fonte, Tamanho do texto, Espaçamento entre linhas e Idioma (PT, EN, ES).
+  - Amostras circulares de cores de destaque (Verde, Azul, Roxo e Laranja).
+  - Interruptores modernos (`role="switch"`) para Modo compacto, Texto em negrito, Contraste alto e Reduzir animações.
+  - Botão de restaurar originais com confirmação personalizada.
+
+## Reforços de Segurança em Todos os Arquivos
+- `index.html`: CSP restritiva (`Content-Security-Policy`), `referrer="no-referrer"`, sanitização estrita das preferências salvas em `localStorage`, limpeza do campo de senha após login, validação de listas fechadas (`PLAYERS` e `GAMES`) e bloqueio de duplicidade.
+- `sw.js`: intercepta exclusivamente requisições `GET` da mesma origem e apenas dos arquivos estáticos do shell, sem armazenar respostas de autenticação ou API.
+- `capacitor.config.json` & `.github/workflows/android.yml`: tráfego HTTP não criptografado bloqueado (`cleartextTrafficPermitted="false"`), `allowBackup="false"`, `webContentsDebuggingEnabled: false` e assinatura `release` opcional via GitHub Secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`).
+
+## Opções separadas de limpeza no Painel do Administrador
+- **Zerar modalidade**: apaga as partidas da modalidade ativa selecionada.
+- **Zerar semanal**: apaga apenas as partidas da semana atual (segunda a domingo), com confirmação dedicada.
+- **Zerar mensal**: apaga apenas as partidas do mês atual, com confirmação dedicada.

@@ -1,55 +1,4699 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080b16">
-<meta name="description" content="Placar privado da N Squad — acesso exclusivo aos cinco jogadores."><meta name="robots" content="noindex,nofollow,noarchive">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>ARENA DOS 5</title>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://dlpqprkwylldcemzqfqa.supabase.co https://cdn.jsdelivr.net; connect-src 'self' https://dlpqprkwylldcemzqfqa.supabase.co wss://dlpqprkwylldcemzqfqa.supabase.co; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f4f3">
+<meta name="description" content="GAMEX FIVE — liga privada N Squad.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>GAMEX FIVE 1.3</title>
 <link rel="preconnect" href="https://dlpqprkwylldcemzqfqa.supabase.co">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:dark;--bg:#080b16;--panel:#11172a;--panel2:#182038;--line:#293754;--cyan:#25d9f2;--white:#eff5ff;--muted:#97a6c0;--purple:#9169ff;--red:#ff697d;--green:#65e6b0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#18264a 0,transparent 42%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:13px;padding:13px 16px;background:var(--panel2);color:var(--white);font-weight:800}button:disabled{opacity:.55;cursor:wait}.primary{background:var(--cyan);color:#07111a;border-color:var(--cyan)}.wrap{width:min(100% - 30px,900px);margin:auto;padding:22px 0 48px}.top{display:flex;align-items:center;gap:13px;margin-bottom:32px}.logo{width:52px;height:48px;border:1px solid var(--cyan);border-radius:14px;background:#182038;color:var(--cyan);display:grid;place-items:center;font-size:22px;font-weight:1000}.brand{flex:1}.brand b{display:block;letter-spacing:.08em}.brand small,.muted{color:var(--muted)}.status{font-size:11px;color:var(--cyan);font-weight:900}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:.13em}.hero{font-size:clamp(29px,7vw,48px);line-height:1.05;margin:14px 0}.card{background:linear-gradient(145deg,#141d34,#101629);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 14px 40px #0002}.login{max-width:510px;margin:8vh auto}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:11px;color:var(--muted);font-weight:900;letter-spacing:.08em}.field input,.field select{width:100%;border:1px solid var(--line);background:#0c1325;color:var(--white);padding:15px;border-radius:12px;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}.wide{width:100%}.hidden{display:none!important}.welcome{display:flex;align-items:center;gap:12px}.welcome>div{flex:1}.welcome h1{margin:5px 0;font-size:28px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:20px 0}.tabs button{padding:12px 8px;font-size:12px}.tabs button.active{border-color:var(--cyan);color:var(--cyan);background:#13243a}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 10px}.section-head h2{font-size:12px;letter-spacing:.1em;color:var(--cyan);margin:0}.live{font-size:10px;color:var(--green);font-weight:900}.ranking{display:grid;gap:9px}.rank{display:flex;align-items:center;gap:13px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.rankno{font-size:18px;color:var(--muted);font-weight:900;width:28px}.rank:first-child .rankno{color:var(--cyan)}.rankname{flex:1;font-weight:900}.stats{display:flex;gap:13px;color:var(--muted);font-size:12px}.stats b{color:var(--white)}.history{display:grid;gap:9px}.match{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}.versus{display:flex;align-items:center;gap:10px}.versus b{flex:1}.versus b:last-child{text-align:right}.versus span{font-size:10px;color:var(--muted);font-weight:900}.match-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;color:var(--muted);font-size:11px}.match-foot button{padding:8px 10px;font-size:11px}.admin{border-color:#55458d;background:linear-gradient(145deg,#201a3d,#12182b)}.admin h3{color:#b9a5ff;font-size:12px;letter-spacing:.08em;margin:0 0 13px}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{flex:1}.foot{text-align:center;color:var(--muted);font-size:10px;margin-top:30px}.notice{padding:12px 14px;border-radius:12px;background:#18243b;color:var(--muted);font-size:13px;margin:12px 0}.error{color:#ff9aaa}.success{color:var(--green)}dialog{background:#11172a;color:var(--white);border:1px solid var(--line);border-radius:20px;width:min(92vw,460px);padding:22px}dialog::backdrop{background:#000b}dialog h2{margin-top:0}.dialog-actions{display:flex;gap:9px;margin-top:18px}.dialog-actions button{flex:1}@media(min-width:700px){.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.dashboard-grid .full{grid-column:1/-1}.login{margin-top:10vh}}
-</style></head>
-<body><main class="wrap">
-<header class="top"><div class="logo">A5</div><div class="brand"><b>ARENA DOS 5</b><small>N SQUAD • GRUPO PRIVADO</small></div><div id="status" class="status">● DESCONECTADO</div></header>
-<section id="loginView" class="login">
-<div class="eyebrow">N SQUAD • ACESSO RESTRITO A 5 CONTAS</div><h1 class="hero">SUA PRÓXIMA<br>VITÓRIA COMEÇA AQUI.</h1><p class="muted">O placar oficial da nossa arena. Entre com sua conta para acompanhar os confrontos.</p>
-<div class="card"><div class="eyebrow">IDENTIFICAÇÃO DO JOGADOR</div><h2>Entrar na arena</h2><form id="loginForm"><div class="field"><label for="email">E-MAIL</label><input id="email" type="email" autocomplete="username" placeholder="seu@email.com" required></div><div class="field"><label for="password">SENHA</label><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha" required></div><button id="loginBtn" class="primary wide" type="submit">ENTRAR NA ARENA →</button></form><p class="muted">Área exclusiva da N Squad. Somente Lukinha, Wenderson, Biel, Daniel e Hudson podem entrar. Não há cadastro público.</p><div id="loginMessage" class="notice hidden" role="status"></div></div>
-</section>
-<section id="appView" class="hidden">
-<div class="welcome"><div><div class="eyebrow">CENTRAL DA ARENA</div><h1>PLACAR GERAL</h1><span id="hello" class="muted"></span></div><button id="logoutBtn">SAIR</button></div>
-<div class="tabs" aria-label="Modalidades"><button class="active" data-game="PS2">🎮 PS2</button><button data-game="Asphalt Legends">🏎️ ASPHALT LEGENDS</button><button data-game="Sinuca">🎱 SINUCA</button></div>
-<div class="dashboard-grid"><section class="full"><div class="section-head"><h2>RANKING DA TEMPORADA</h2><span class="live">● AO VIVO</span></div><div id="ranking" class="ranking"></div></section><section class="full"><div class="section-head"><h2>HISTÓRICO DE PARTIDAS</h2><span id="matchCount" class="muted"></span></div><div id="history" class="history"></div></section><section id="adminPanel" class="card admin full hidden"><h3>★ PAINEL DO ADMINISTRADOR</h3><div class="actions"><button id="addMatch" class="primary">＋ REGISTRAR RESULTADO</button><button id="resetScore" style="border-color:var(--red);color:#ff9aaa">↻ ZERAR PLACAR DESTA MODALIDADE</button></div><p class="muted" style="font-size:11px;margin:12px 0 0">A opção zera somente a modalidade selecionada e apaga também o histórico de partidas dela. Disponível apenas para Daniel.</p></section></div>
-<div class="foot">N SQUAD • ARENA DOS 5 • ÁREA PRIVADA</div>
-</section></main>
-<dialog id="matchDialog"><h2 id="dialogTitle">Registrar partida</h2><form id="matchForm"><div class="field"><label for="game">JOGO</label><select id="game"><option>PS2</option><option>Asphalt Legends</option><option>Sinuca</option></select></div><div class="field"><label for="winner">VENCEDOR</label><select id="winner"></select></div><div class="field"><label for="loser">PERDEDOR</label><select id="loser"></select></div><div id="dialogMessage" class="notice hidden"></div><div class="dialog-actions"><button type="button" id="cancelDialog">CANCELAR</button><button type="submit" class="primary" id="saveMatch">SALVAR</button></div></form></dialog>
+:root {
+  color-scheme: light;
+  --bg: #f2f4f3;
+  --bg-grad: radial-gradient(circle at 12% 0%, rgba(30, 107, 82, 0.08), transparent 45%);
+  --panel: #ffffff;
+  --panel2: #e9edea;
+  --panel-glass: rgba(255, 255, 255, 0.86);
+  --line: #dde3df;
+  --text: #161d1a;
+  --muted: #5f6b65;
+  --accent: #1e6b52;
+  --accent-2: #2b8a6b;
+  --accent-soft: #e2f2ec;
+  --accent-text: #144d3b;
+  --accent-glow: rgba(30, 107, 82, 0.22);
+  --gold: #b87e24;
+  --gold-soft: linear-gradient(135deg, #fffaf0 0%, #fdf2dc 100%);
+  --gold-border: #e7cb96;
+  --silver: #64748b;
+  --bronze: #a16236;
+  --red: #c83e37;
+  --red-soft: #fdeeed;
+  --shadow-sm: 0 2px 8px rgba(16, 24, 20, 0.04);
+  --shadow: 0 10px 28px rgba(16, 24, 20, 0.07);
+  --shadow-lg: 0 22px 54px rgba(16, 24, 20, 0.22);
+  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-md: 15px;
+  --radius-sm: 11px;
+  --pad-card: 20px;
+  --pad-item: 15px;
+  --gap-list: 11px;
+  --lh: 1.45;
+}
+
+/* Accent Palettes - Light */
+body[data-accent="green"] {
+  --accent: #1e6b52;
+  --accent-2: #2b8a6b;
+  --accent-soft: #e2f2ec;
+  --accent-text: #144d3b;
+  --accent-glow: rgba(30, 107, 82, 0.22);
+  --bg-grad: radial-gradient(circle at 12% 0%, rgba(30, 107, 82, 0.09), transparent 46%);
+}
+body[data-accent="blue"] {
+  --accent: #1d5fa3;
+  --accent-2: #2b7cd1;
+  --accent-soft: #e4effc;
+  --accent-text: #144375;
+  --accent-glow: rgba(29, 95, 163, 0.22);
+  --bg-grad: radial-gradient(circle at 12% 0%, rgba(29, 95, 163, 0.09), transparent 46%);
+}
+body[data-accent="purple"] {
+  --accent: #6342a6;
+  --accent-2: #7c56c9;
+  --accent-soft: #efe9fc;
+  --accent-text: #462d78;
+  --accent-glow: rgba(99, 66, 166, 0.22);
+  --bg-grad: radial-gradient(circle at 12% 0%, rgba(99, 66, 166, 0.09), transparent 46%);
+}
+body[data-accent="orange"] {
+  --accent: #cc5518;
+  --accent-2: #e66a29;
+  --accent-soft: #fcece3;
+  --accent-text: #943b0d;
+  --accent-glow: rgba(204, 85, 24, 0.22);
+  --bg-grad: radial-gradient(circle at 12% 0%, rgba(204, 85, 24, 0.09), transparent 46%);
+}
+
+/* Dark Theme */
+body[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131615;
+  --panel: #1d2220;
+  --panel2: #272d2a;
+  --panel-glass: rgba(29, 34, 32, 0.88);
+  --line: #323936;
+  --text: #f3f5f4;
+  --muted: #9da8a2;
+  --gold: #e6b85c;
+  --gold-soft: linear-gradient(135deg, #2b261b 0%, #362e1e 100%);
+  --gold-border: #61502e;
+  --red: #ee746c;
+  --red-soft: #382221;
+  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.22);
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+body[data-theme="dark"][data-accent="green"] {
+  --accent: #52b793;
+  --accent-2: #6cd1ad;
+  --accent-soft: #1e382f;
+  --accent-text: #b7ebd8;
+  --accent-glow: rgba(82, 183, 147, 0.24);
+  --bg-grad: radial-gradient(circle at 12% 0%, rgba(82, 183, 147, 0.11), transparent 46%);
+}
+body[data-theme="dark"][data-accent="blue"] {
+  --accent: #63a4eb;
+  --accent-2: #82b9f5;
+  --accent-soft: #1e3147;
+  --accent-text: #c4defa;
+  --accent-glow: rgba(99, 164, 235, 0.24);
+  --bg-grad: radial-gradient(circle at 12% 0%, rgba(99, 164, 235, 0.11), transparent 46%);
+}
+body[data-theme="dark"][data-accent="purple"] {
+  --accent: #a582eb;
+  --accent-2: #bc9ff5;
+  --accent-soft: #2e2445;
+  --accent-text: #e1d4fa;
+  --accent-glow: rgba(165, 130, 235, 0.24);
+  --bg-grad: radial-gradient(circle at 12% 0%, rgba(165, 130, 235, 0.11), transparent 46%);
+}
+body[data-theme="dark"][data-accent="orange"] {
+  --accent: #f0864d;
+  --accent-2: #f79e6d;
+  --accent-soft: #3d271b;
+  --accent-text: #fcd6c0;
+  --accent-glow: rgba(240, 134, 77, 0.24);
+  --bg-grad: radial-gradient(circle at 12% 0%, rgba(240, 134, 77, 0.11), transparent 46%);
+}
+
+/* Fonts & Typography */
+body[data-font="rounded"] { font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif; }
+body[data-font="serif"] { font-family: Georgia, "Times New Roman", serif; }
+body[data-font="classic"] { font-family: Arial, Helvetica, sans-serif; }
+
+body[data-size="small"] { font-size: 14px; }
+body[data-size="normal"] { font-size: 16px; }
+body[data-size="large"] { font-size: 18px; }
+body[data-size="xlarge"] { font-size: 20px; }
+
+body[data-bold="true"] { font-weight: 700; }
+body[data-bold="true"] .muted,
+body[data-bold="true"] .brand small,
+body[data-bold="true"] .rankname small,
+body[data-bold="true"] .week-meta,
+body[data-bold="true"] .match-foot,
+body[data-bold="true"] .setting-note { font-weight: 650; }
+
+body[data-spacing="compact"] { --lh: 1.25; }
+body[data-spacing="normal"] { --lh: 1.45; }
+body[data-spacing="wide"] { --lh: 1.72; }
+
+/* Compact Density Mode */
+body[data-compact="true"] {
+  --pad-card: 13px;
+  --pad-item: 10px;
+  --gap-list: 6px;
+}
+body[data-compact="true"] .top { margin-bottom: 14px; }
+body[data-compact="true"] .card,
+body[data-compact="true"] .hero-banner { margin: 10px 0; border-radius: 16px; padding: 14px; }
+body[data-compact="true"] .section-head { margin: 14px 0 7px; }
+body[data-compact="true"] .tabs { margin: 12px 0 8px; gap: 6px; }
+body[data-compact="true"] .view-switch { margin: 8px 0 12px; gap: 6px; }
+body[data-compact="true"] .rank,
+body[data-compact="true"] .match,
+body[data-compact="true"] .week-card { border-radius: 12px; }
+body[data-compact="true"] .hero-banner h1 { font-size: 22px; }
+
+/* High Contrast & Reduced Motion */
+body[data-contrast="high"] {
+  --line: #5f6964;
+  --muted: #323835;
+}
+body[data-theme="dark"][data-contrast="high"] {
+  --line: #9ba6a0;
+  --muted: #eef2f0;
+}
+body[data-motion="reduced"] *,
+body[data-motion="reduced"] *::before,
+body[data-motion="reduced"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: var(--bg-grad);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: var(--lh);
+  transition: background-color 0.25s ease, color 0.2s ease;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+button, input, select { font: inherit; }
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 15px;
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 700;
+  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+button:active:not(:disabled) { transform: scale(0.97); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: #ffffff;
+  border: 0;
+  box-shadow: 0 6px 18px var(--accent-glow);
+}
+body[data-theme="dark"] .primary {
+  color: #0e1411;
+  font-weight: 800;
+}
+
+.danger-btn {
+  border-color: rgba(200, 62, 55, 0.45);
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.wrap {
+  width: min(100% - 28px, 940px);
+  margin: auto;
+  padding: 18px 0 24px;
+}
+
+/* Header */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  box-shadow: 0 6px 16px var(--accent-glow);
+  flex-shrink: 0;
+}
+body[data-theme="dark"] .logo { color: #0e1411; }
+
+.brand { flex: 1; min-width: 0; }
+.brand b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.04em;
+  font-size: 16px;
+  line-height: 1.2;
+}
+.brand small, .muted { color: var(--muted); }
+.brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+.version-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 10px;
+  font-weight: 800;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--accent);
+  font-weight: 800;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 7px 12px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+  animation: pulseDot 2s infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+
+/* Login */
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.hero {
+  font-size: clamp(28px, 6.8vw, 44px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin: 10px 0;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: var(--pad-card);
+  margin: 14px 0;
+  box-shadow: var(--shadow);
+}
+.login { max-width: 490px; margin: 3vh auto; }
+.field { display: grid; gap: 6px; margin: 14px 0; }
+.field label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+.field input, .field select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  padding: 13px 14px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--accent);
+  background: var(--panel);
+}
+.wide { width: 100%; }
+.hidden { display: none !important; }
+
+/* Dynamic Hero Dashboard Banner */
+.hero-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: #ffffff;
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: 0 14px 32px var(--accent-glow);
+  animation: fadeSlideUp 0.35s ease-out;
+}
+body[data-theme="dark"] .hero-banner {
+  color: #0e1411;
+}
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: -40px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+body[data-theme="dark"] .hero-badge {
+  background: rgba(0, 0, 0, 0.14);
+}
+.hero-banner h1 {
+  margin: 6px 0 2px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.hero-sub {
+  font-size: 13px;
+  opacity: 0.9;
+  font-weight: 600;
+}
+.logout-btn {
+  padding: 9px 14px;
+  font-size: 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+body[data-theme="dark"] .logout-btn {
+  background: rgba(0, 0, 0, 0.14);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Quick Stats Strip inside Hero */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+  position: relative;
+  z-index: 1;
+}
+.stat-box {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 10px 12px;
+  backdrop-filter: blur(4px);
+}
+body[data-theme="dark"] .stat-box {
+  background: rgba(0, 0, 0, 0.13);
+}
+.stat-box span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.85;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.stat-box strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 900;
+  margin-top: 2px;
+}
+
+/* Segmented Game & View Controls */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 10px;
+  background: var(--panel2);
+  padding: 5px;
+  border-radius: 17px;
+}
+.tabs button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 11px 6px;
+  font-size: 12px;
+  border-radius: 13px;
+}
+.tabs button.active {
+  background: var(--panel);
+  color: var(--accent-text);
+  font-weight: 800;
+  box-shadow: var(--shadow-sm);
+}
+
+.view-switch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+.view-switch button {
+  padding: 11px 6px;
+  font-size: 11px;
+  border-radius: 13px;
+}
+.view-switch button.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 800;
+}
+
+/* Sections & Ranking */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0 10px;
+}
+.section-head h2 {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin: 0;
+  text-transform: uppercase;
+}
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--accent-text);
+  font-weight: 800;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 5px 10px;
+}
+.ranking, .history { display: grid; gap: var(--gap-list); }
+.rank {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--pad-item);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  animation: fadeSlideUp 0.25s ease-out backwards;
+}
+.rank:nth-child(1) {
+  border-color: var(--gold-border);
+  background: var(--gold-soft);
+  box-shadow: var(--shadow);
+}
+.rankno {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 900;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: var(--panel2);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.rank:nth-child(1) .rankno {
+  background: var(--gold);
+  color: #ffffff;
+}
+.rank:nth-child(2) .rankno {
+  background: var(--silver);
+  color: #ffffff;
+}
+.rank:nth-child(3) .rankno {
+  background: var(--bronze);
+  color: #ffffff;
+}
+.avatar-chip {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 900;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.rank:nth-child(1) .avatar-chip {
+  background: rgba(184, 126, 36, 0.18);
+  color: var(--gold);
+}
+.rankname {
+  flex: 1;
+  font-weight: 800;
+  font-size: 14px;
+  min-width: 0;
+}
+.rankname small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 2px;
+  font-weight: 600;
+}
+.progress-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--panel2);
+  margin-top: 6px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.35s ease;
+}
+.rank:nth-child(1) .progress-fill {
+  background: var(--gold);
+}
+.points {
+  font-weight: 900;
+  color: var(--accent);
+  font-size: 18px;
+  text-align: right;
+  min-width: 56px;
+}
+.rank:nth-child(1) .points { color: var(--gold); }
+.points small {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Matches */
+.match {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: var(--pad-item);
+  box-shadow: var(--shadow-sm);
+  animation: fadeSlideUp 0.25s ease-out backwards;
+}
+.versus {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.versus-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.versus-side.right {
+  justify-content: flex-end;
+  text-align: right;
+}
+.versus-side b {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.versus-side.winner b { color: var(--accent); }
+.win-tag {
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+.versus span.vs-pill {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 900;
+  background: var(--panel2);
+  padding: 4px 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.match-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+.game-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 800;
+  color: var(--text);
+  background: var(--panel2);
+  padding: 3px 8px;
+  border-radius: 8px;
+  margin-right: 6px;
+}
+.match-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.match-foot button {
+  padding: 6px 10px;
+  font-size: 11px;
+  border-radius: 10px;
+}
+
+/* Archive & Admin */
+.week-card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius-md);
+  padding: var(--pad-item);
+  margin: 8px 0;
+  box-shadow: var(--shadow-sm);
+}
+.week-card b { color: var(--gold); }
+.week-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+.admin {
+  border-color: var(--gold-border);
+  background: var(--gold-soft);
+}
+.admin h3 {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.actions button { flex: 1; min-width: 170px; }
+
+.foot {
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  margin-top: 28px;
+  padding-bottom: 12px;
+}
+
+.notice {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--panel2);
+  color: var(--muted);
+  font-size: 12px;
+  margin: 12px 0;
+}
+.error { color: var(--red); background: var(--red-soft); border: 1px solid var(--red); }
+.success { color: var(--accent-text); background: var(--accent-soft); }
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating Settings Gear Button (Bottom Right) */
+.fab-settings {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 18px));
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  z-index: 900;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: #ffffff;
+  border: 2.5px solid var(--panel);
+  box-shadow: 0 10px 26px var(--accent-glow), 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+body[data-theme="dark"] .fab-settings { color: #0e1411; }
+.fab-settings:hover { transform: translateY(-2px) rotate(18deg); }
+.fab-settings svg { width: 24px; height: 24px; }
+
+
+/* Purpose & Announcement Banners */
+.purpose-banner {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.purpose-banner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.purpose-banner b {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.purpose-banner p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.squad-notice-banner {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--accent-text);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Player Filter & Head-to-Head Card */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.chip-btn {
+  padding: 7px 11px;
+  font-size: 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-weight: 700;
+}
+.chip-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 800;
+}
+
+.h2h-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.h2h-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+.h2h-controls select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+}
+.h2h-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+}
+.h2h-score {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+
+.admin-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.admin-switch-row:last-child { border-bottom: 0; }
+.admin-switch-row b { display: block; font-size: 12px; color: var(--text); }
+.admin-switch-row small { display: block; font-size: 10px; color: var(--muted); }
+
+
+
+/* Remember Login Option */
+.remember-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+.remember-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.remember-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  margin: 0;
+}
+
+/* Customized Squad Chat */
+.chat-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.chat-channel-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chat-pill {
+  padding: 6px 11px;
+  font-size: 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 800;
+}
+.chat-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.chat-custom-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.chat-custom-controls select {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.chat-quick-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+.quick-chip {
+  padding: 5px 10px;
+  font-size: 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.quick-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.chat-feed.bubble-mode .chat-msg {
+  border-radius: 16px;
+}
+.chat-feed.compact-mode {
+  gap: 5px;
+  padding: 8px;
+}
+.chat-feed.compact-mode .chat-msg {
+  padding: 6px 9px;
+}
+.chat-msg-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chat-tag-badge {
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--panel2);
+  color: var(--accent-text);
+  text-transform: uppercase;
+}
+.chat-like-btn {
+  padding: 2px 7px;
+  font-size: 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 800;
+}
+.chat-like-btn.liked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.chat-counter {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+.chat-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 11px;
+}
+.chat-subbar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.chat-subbar select, .chat-subbar input {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.chat-feed.theme-arcade {
+  background: radial-gradient(circle at top right, var(--accent-soft), var(--bg) 70%);
+  border-color: var(--accent);
+}
+.chat-feed.theme-minimal {
+  background: var(--panel);
+}
+.chat-react-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.chat-emoji-btn {
+  padding: 2px 6px;
+  font-size: 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-weight: 800;
+}
+.chat-emoji-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.saved-badge-hint {
+  font-size: 10px;
+  color: var(--accent-text);
+  font-weight: 800;
+  margin-top: -6px;
+  margin-bottom: 10px;
+}
+
+
+/* Tech-Forward Lively UI Layer (Modern HUD feel, non-robotic) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at 50% 18%, black 0%, transparent 78%);
+}
+.wrap {
+  position: relative;
+  z-index: 1;
+}
+.top {
+  background: var(--panel-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.hero-banner {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 16px 38px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  bottom: -48px;
+  width: 130px;
+  height: 130px;
+  border-radius: 36px;
+  transform: rotate(22deg);
+  background: rgba(255, 255, 255, 0.09);
+  pointer-events: none;
+}
+.stat-box {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.card, .rank, .match, .week-card, .h2h-card, .chat-card, .purpose-banner {
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover, .h2h-card:hover, .chat-card:hover {
+  border-color: var(--accent);
+}
+.chat-msg-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+  flex-wrap: wrap;
+}
+.chat-action-mini {
+  padding: 2px 8px;
+  font-size: 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 800;
+}
+.chat-action-mini:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.chat-action-mini.del:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-soft);
+}
+.chat-action-mini.rep.reported {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-soft);
+}
+.chat-reported-note {
+  font-size: 10px;
+  color: var(--red);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+
+/* Enhanced Lively HUD & Interactive Polish (v10) */
+.top {
+  background: linear-gradient(135deg, var(--panel-glass), var(--panel));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+.tabs {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.tabs button.active {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+body[data-theme="dark"] .tabs button.active {
+  color: #0e1411;
+}
+.rank:hover, .match:hover, .week-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+/* Nickname card inside Settings */
+.nick-input-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.nick-input-row input {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  outline: none;
+}
+.nick-input-row input:focus {
+  border-color: var(--accent);
+}
+
+/* Emoji reaction trigger + keyboard-style emoji variety picker */
+.emoji-add-btn {
+  padding: 2px 7px;
+  font-size: 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-weight: 800;
+}
+.emoji-add-btn:hover {
+  border-style: solid;
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+.emoji-keyboard-popover {
+  position: fixed;
+  z-index: 1300;
+  width: min(310px, calc(100vw - 24px));
+  background: var(--panel);
+  border: 1.5px solid var(--accent);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: var(--shadow-lg);
+  animation: fadeSlideUp 0.14s ease-out;
+}
+.emoji-kb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.emoji-kb-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.emoji-kb-tab {
+  padding: 4px 8px;
+  font-size: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 800;
+}
+.emoji-kb-tab.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.emoji-kb-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  max-height: 164px;
+  overflow-y: auto;
+}
+.emoji-choice-btn {
+  padding: 6px 0;
+  font-size: 16px;
+  line-height: 1;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+.emoji-choice-btn:hover {
+  background: var(--panel2);
+  border-color: var(--line);
+  transform: scale(1.12);
+}
+.emoji-choice-btn.picked {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.chat-reactions-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+/* Collapsible Accessibility Accordion inside Settings */
+.acc-accordion-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: left;
+}
+.acc-accordion-btn:hover {
+  border-color: var(--accent);
+}
+.acc-accordion-panel {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+/* Squad Real-Time Chat */
+.chat-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  box-shadow: var(--shadow-sm);
+}
+.chat-feed {
+  max-height: 250px;
+  overflow-y: auto;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.chat-msg {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 11px;
+  font-size: 12px;
+}
+.chat-msg.mine {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.chat-msg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.chat-msg-head strong {
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 900;
+}
+.chat-msg-body {
+  color: var(--text);
+  word-break: break-word;
+}
+.chat-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  outline: none;
+}
+.chat-form input:focus {
+  border-color: var(--accent);
+  background: var(--panel);
+}
+
+/* Admin Extra Controls */
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.admin-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+}
+.admin-box label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.admin-box input, .admin-box select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.info-kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.info-kv:last-child { border-bottom: 0; }
+.info-kv span { color: var(--muted); }
+.info-kv strong { color: var(--text); text-align: right; }
+
+
+/* Custom App-Styled Select Picker (Replaces OS/Google Native Dropdown Popup) */
+.native-select-hidden {
+  position: absolute !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 1px !important;
+  height: 1px !important;
+}
+.app-picker {
+  position: relative;
+  width: 100%;
+}
+.app-picker-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+}
+.app-picker-trigger:hover,
+.app-picker.open .app-picker-trigger {
+  border-color: var(--accent);
+  background: var(--panel);
+}
+.app-picker-chevron {
+  font-size: 11px;
+  color: var(--accent);
+  transition: transform 0.16s ease;
+}
+.app-picker.open .app-picker-chevron {
+  transform: rotate(180deg);
+}
+.app-picker-menu {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 950;
+  background: var(--panel);
+  border: 1.5px solid var(--accent);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: var(--shadow-lg);
+  max-height: 240px;
+  overflow-y: auto;
+}
+.app-picker.open .app-picker-menu {
+  display: grid;
+  gap: 4px;
+  animation: fadeSlideUp 0.15s ease-out;
+}
+.app-picker-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+}
+.app-picker-option:hover {
+  background: var(--panel2);
+}
+.app-picker-option.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 900;
+}
+.app-picker-check {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+
+/* Native Modal Dialog Sheet Fix & Floating Chat Icon Button above Settings (v11) */
+dialog {
+  margin: auto;
+  border: 1.5px solid var(--line);
+  border-radius: 24px;
+  padding: 20px;
+  max-width: min(460px, calc(100vw - 24px));
+  width: 100%;
+  max-height: min(84dvh, 740px);
+  overflow-y: auto;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+dialog:not([open]) {
+  display: none !important;
+}
+dialog[open] {
+  display: block;
+}
+dialog::backdrop {
+  background: rgba(10, 14, 12, 0.62);
+  backdrop-filter: blur(5px);
+}
+
+.fab-chat {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 18px));
+  bottom: calc(max(18px, env(safe-area-inset-bottom, 18px)) + 64px);
+  z-index: 900;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--panel);
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow), 0 4px 12px rgba(0, 0, 0, 0.16);
+  font-size: 22px;
+}
+.fab-chat:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: var(--accent-soft);
+}
+
+/* Custom Modals (Dialogs) */
+dialog {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  width: min(94vw, 520px);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 22px;
+  box-shadow: var(--shadow-lg);
+}
+dialog::backdrop {
+  background: rgba(12, 16, 14, 0.65);
+  backdrop-filter: blur(4px);
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.dialog-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dialog-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.dialog-badge.danger {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.dialog-head h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.icon-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--panel2);
+  border: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+.dialog-body {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 10px 0 4px;
+  line-height: 1.5;
+}
+.dialog-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.dialog-actions button { flex: 1; }
+
+/* Modern Visual Settings Studio (Replaces Ugly Select List) */
+.settings-studio {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+.setting-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+}
+.setting-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.setting-card-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.setting-card-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Segmented Pill Options */
+.pill-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  gap: 6px;
+}
+.pill-btn {
+  padding: 9px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  text-align: center;
+}
+.pill-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 800;
+  box-shadow: 0 2px 8px var(--accent-glow);
+}
+
+/* Color Swatch Cards */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.swatch-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--panel);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.swatch-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 800;
+}
+.swatch-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35), 0 3px 8px rgba(0, 0, 0, 0.16);
+}
+
+/* Toggle Switch Rows */
+.toggle-list {
+  display: grid;
+  gap: 8px;
+}
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.toggle-info b {
+  display: block;
+  font-size: 12px;
+  color: var(--text);
+}
+.toggle-info small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+}
+.switch-pill {
+  width: 44px;
+  height: 25px;
+  border-radius: 999px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  position: relative;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+}
+.switch-pill::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.toggle-row[aria-checked="true"] .switch-pill {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.toggle-row[aria-checked="true"] .switch-pill::after {
+  transform: translateX(19px);
+}
+
+.setting-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.setting-footer button { flex: 1; min-width: 130px; }
+
+/* Trava o movimento horizontal e mantém rolagem apenas vertical */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  touch-action: pan-y;
+}
+
+dialog,
+#settingsDialog,
+#settingsDialog .settings-studio,
+#settingsDialog .setting-card,
+#settingsDialog .pill-group,
+#settingsDialog .nick-input-row {
+  max-width: 100%;
+  overflow-x: hidden;
+  touch-action: pan-y;
+}
+
+#settingsDialog {
+  overflow-y: auto;
+  overscroll-behavior-x: contain;
+}
+
+#settingsDialog .pill-group > *,
+#settingsDialog .nick-input-row > *,
+#settingsDialog .info-kv > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#settingsDialog .nick-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+#settingsDialog .nick-input-row input {
+  flex: 1 1 160px;
+  width: 100%;
+}
+
+/* In-app Toast Notification */
+.toast-container {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 1200;
+  width: min(92vw, 420px);
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--text);
+  color: var(--bg);
+  padding: 13px 16px;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toastIn 0.22s ease-out;
+}
+.toast.toast-success {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: #ffffff;
+}
+body[data-theme="dark"] .toast.toast-success { color: #0e1411; }
+.toast.toast-error {
+  background: var(--red);
+  color: #ffffff;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 700px) {
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .dashboard-grid .full { grid-column: 1 / -1; }
+  .login { margin-top: 6vh; }
+}
+@media (max-width: 440px) {
+  .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+  .tabs button, .view-switch button { font-size: 11px; padding: 10px 4px; }
+  .rank { gap: 8px; }
+  .avatar-chip { width: 32px; height: 32px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="logo">G5</div>
+    <div class="brand">
+      <b>GAMEX FIVE <span class="version-pill">1.3</span></b>
+      <small>N SQUAD • LIGA PRIVADA</small>
+    </div>
+    <div id="status" class="status"><span class="pulse-dot"></span><span id="statusText">DESCONECTADO</span></div>
+  </header>
+
+  <section id="loginView" class="login">
+    <div class="eyebrow" data-i18n="restricted">N SQUAD • ACESSO RESTRITO</div>
+    <h1 class="hero" data-i18n="heroLogin">SUA PRÓXIMA<br>VITÓRIA COMEÇA AQUI.</h1>
+    <p class="muted" data-i18n="loginIntro">A liga oficial do grupo. Entre com sua conta para acompanhar partidas, pontos e rankings.</p>
+    <div class="card">
+      <div class="eyebrow" data-i18n="playerIdentification">IDENTIFICAÇÃO DO JOGADOR</div>
+      <h2 data-i18n="loginTitle" style="margin:8px 0 12px">Entrar na Gamex Five</h2>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email" data-i18n="email">E-MAIL</label>
+          <input id="email" type="email" autocomplete="username" placeholder="seu@email.com" required>
+        </div>
+        <div class="field">
+          <label for="password" data-i18n="password">SENHA</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+        </div>
+        <div id="savedCredHint" class="saved-badge-hint hidden"></div>
+        <label class="remember-row" for="rememberLogin">
+          <span class="remember-left">
+            <input id="rememberLogin" type="checkbox">
+            <span>Salvar login neste aparelho</span>
+          </span>
+          <span class="muted" style="font-size:10px">E-mail e senha</span>
+        </label>
+        <button id="loginBtn" class="primary wide" type="submit" data-i18n="enterLeague">ENTRAR NA LIGA →</button>
+      </form>
+      <p class="muted" style="font-size:12px;margin:14px 0 0" data-i18n="privateAccounts">Área exclusiva dos cinco jogadores autorizados. Não há cadastro público.</p>
+      <div id="loginMessage" class="notice hidden" role="status"></div>
+    </div>
+  </section>
+
+  <section id="appView" class="hidden">
+    <div id="squadNoticeBanner" class="squad-notice-banner hidden">
+      <span>📣</span>
+      <span id="squadNoticeText"></span>
+    </div>
+
+    <div class="purpose-banner">
+      <div class="purpose-banner-head">
+        <b data-i18n="aboutAppTitle">SOBRE A GAMEX FIVE</b>
+        <span class="version-pill">N SQUAD</span>
+      </div>
+      <p id="aboutAppDesc" data-i18n="aboutAppDesc">Central privada da N Squad para registrar partidas, acompanhar pontuações semanais, mensais e gerais, comparar confrontos diretos entre jogadores e manter o histórico oficial da liga em PS2, Asphalt Legends e Free Fire.</p>
+    </div>
+
+    <div class="hero-banner">
+      <div class="hero-top">
+        <div>
+          <span class="hero-badge" data-i18n="leagueCenter">CENTRAL DA LIGA</span>
+          <h1>GAMEX FIVE</h1>
+          <div id="hello" class="hero-sub"></div>
+        </div>
+        <button id="logoutBtn" class="logout-btn" type="button" data-i18n="logout">SAIR</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span id="statRankLabel">Posição</span>
+          <strong id="statRankValue">#—</strong>
+        </div>
+        <div class="stat-box">
+          <span id="statPointsLabel">Pontos</span>
+          <strong id="statPointsValue">0</strong>
+        </div>
+        <div class="stat-box">
+          <span id="statMatchesLabel">Partidas</span>
+          <strong id="statMatchesValue">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" aria-label="Modalidades">
+      <button type="button" class="active" data-game="PS2">🎮 PS2</button>
+      <button type="button" data-game="Asphalt Legends">🏎️ ASPHALT</button>
+      <button type="button" data-game="Free Fire">🔥 FREE FIRE</button>
+    </div>
+
+    <div class="view-switch" aria-label="Tipo de ranking">
+      <button type="button" class="active" data-view="weekly">⚡ SEMANA</button>
+      <button type="button" data-view="overall">🏆 GERAL</button>
+      <button type="button" data-view="game">🎮 POR JOGO</button>
+    </div>
+
+    <div class="dashboard-grid">
+      <section class="full">
+        <div class="section-head">
+          <h2 id="rankingTitle">RANKING DA SEMANA</h2>
+          <span class="live"><span class="pulse-dot"></span> <span id="liveText">AO VIVO</span></span>
+        </div>
+        <div id="ranking" class="ranking"></div>
+        <div class="notice" data-i18n="scoringNote">Cada vitória vale 3 pontos. Derrotas valem 0. A semana vai de segunda a domingo.</div>
+      </section>
+
+      <section id="weeksSection" class="full">
+        <div class="section-head">
+          <h2 data-i18n="previousWeeks">SEMANAS ANTERIORES</h2>
+          <span id="archiveLabel" class="muted" style="font-size:11px;font-weight:700">ARQUIVO</span>
+        </div>
+        <div id="weekArchive"></div>
+      </section>
+
+      <section class="full">
+        <div class="section-head">
+          <h2 data-i18n="h2hTitle">CONFRONTO DIRETO (H2H)</h2>
+          <span class="muted" style="font-size:11px;font-weight:700" data-i18n="playerTools">FUNÇÕES DO JOGADOR</span>
+        </div>
+        <div class="h2h-card">
+          <div class="muted" style="font-size:12px" data-i18n="h2hDesc">Compare o desempenho histórico entre dois jogadores no recorte atual.</div>
+          <div class="h2h-controls">
+            <select id="h2hPlayerA" aria-label="Jogador A"></select>
+            <span class="vs-pill" style="text-align:center">VS</span>
+            <select id="h2hPlayerB" aria-label="Jogador B"></select>
+          </div>
+          <div id="h2hResult" class="h2h-summary"></div>
+        </div>
+      </section>
+
+      <section class="full">
+        <div class="section-head">
+          <h2 data-i18n="matchHistory">HISTÓRICO DE PARTIDAS</h2>
+          <span id="matchCount" class="muted" style="font-size:11px;font-weight:700"></span>
+        </div>
+        <div id="playerFilterBar" class="filter-bar" aria-label="Filtrar por jogador"></div>
+        <div id="history" class="history"></div>
+      </section>
+
+      <section id="adminPanel" class="card admin full hidden">
+        <h3 data-i18n="adminPanel">★ PAINEL DO ADMINISTRADOR</h3>
+        <div class="admin-grid">
+          <div class="admin-box">
+            <label for="adminPointsInput" data-i18n="adminPointsLabel">PONTOS POR VITÓRIA</label>
+            <div style="display:flex;gap:6px">
+              <input id="adminPointsInput" type="number" min="1" max="50" step="1" value="3">
+              <button type="button" id="savePointsBtn" class="primary" style="padding:8px 12px;font-size:11px">Salvar</button>
+            </div>
+          </div>
+          <div class="admin-box">
+            <label for="adminDefaultGame" data-i18n="adminDefaultGameLabel">MODALIDADE INICIAL</label>
+            <select id="adminDefaultGame">
+              <option value="PS2">PS2</option>
+              <option value="Asphalt Legends">Asphalt Legends</option>
+              <option value="Free Fire">Free Fire</option>
+            </select>
+          </div>
+          <div class="admin-box">
+            <label>CONTROLE RÁPIDO DO ADM</label>
+            <div class="admin-switch-row">
+              <div>
+                <b>Pontos em dobro (2x)</b>
+                <small>Multiplica os pontos por vitória</small>
+              </div>
+              <button type="button" id="toggleDoublePtsBtn" style="padding:6px 10px;font-size:11px">Off</button>
+            </div>
+            <div class="admin-switch-row">
+              <div>
+                <b>Travar lançamentos</b>
+                <small>Bloqueia novos registros temporariamente</small>
+              </div>
+              <button type="button" id="toggleLockEntryBtn" style="padding:6px 10px;font-size:11px">Livre</button>
+            </div>
+          </div>
+          <div class="admin-box" style="grid-column:1 / -1">
+            <label for="adminNoticeInput" data-i18n="adminNoticeLabel">AVISO FIXO PARA A LIGA</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <input id="adminNoticeInput" type="text" maxlength="140" placeholder="Ex.: Mata-mata de Free Fire hoje às 21h..." style="flex:1;min-width:180px">
+              <button type="button" id="saveNoticeBtn" class="primary" style="padding:8px 12px;font-size:11px">Publicar</button>
+              <button type="button" id="clearNoticeBtn" style="padding:8px 12px;font-size:11px">Limpar</button>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" id="addMatch" class="primary" data-i18n="addResult">＋ REGISTRAR RESULTADO</button>
+          <button type="button" id="resetScore" class="danger-btn" data-i18n="resetGame">↻ ZERAR MODALIDADE</button>
+          <button type="button" id="resetWeekly" class="danger-btn" data-i18n="resetWeekly">🗓️ ZERAR SEMANAL</button>
+          <button type="button" id="resetMonthly" class="danger-btn" data-i18n="resetMonthly">📅 ZERAR MENSAL</button>
+        </div>
+        <p class="muted" style="font-size:11px;margin:12px 0 0" data-i18n="adminHint">Somente Daniel pode registrar, corrigir ou excluir partidas e alterar regras da liga.</p>
+      </section>
+    </div>
+
+    <div class="foot">GAMEX FIVE 1.3 • N SQUAD • COMPITA. EVOLUA. VENÇA.</div>
+  </section>
+</main>
+
+<!-- Floating Chat Icon Button (Directly above Settings Gear) -->
+<button id="chatFabBtn" class="fab-chat hidden" type="button" aria-label="Abrir Chat Live" title="Chat Live">💬</button>
+
+<!-- Floating Settings Gear Button (Fixed Bottom Right) -->
+<button id="settingsBtn" class="fab-settings" type="button" aria-label="Configurações" title="Configurações">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="3"></circle>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+  </svg>
+</button>
+
+<div id="emojiKeyboardPopover" class="emoji-keyboard-popover hidden" role="dialog" aria-label="Escolher emoji de reação"></div>
+<!-- In-app Toast Notification Area -->
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+<!-- Custom Confirmation Dialog -->
+<dialog id="confirmDialog">
+  <div class="dialog-head">
+    <div class="dialog-title-wrap">
+      <div id="confirmBadge" class="dialog-badge">!</div>
+      <h2 id="confirmTitle">Confirmar ação</h2>
+    </div>
+  </div>
+  <p id="confirmMessage" class="dialog-body"></p>
+  <div class="dialog-actions">
+    <button type="button" id="confirmCancelBtn">Cancelar</button>
+    <button type="button" id="confirmOkBtn" class="primary">Confirmar</button>
+  </div>
+</dialog>
+
+
+<!-- Floating Live Chat Modal Dialog -->
+<dialog id="chatDialog">
+  <div class="dialog-head">
+    <div class="dialog-title-wrap">
+      <div class="dialog-badge">💬</div>
+      <div>
+        <h2>Chat Live • N Squad</h2>
+      </div>
+    </div>
+    <button type="button" id="topCloseChat" class="icon-close" aria-label="Fechar">✕</button>
+  </div>
+  <div style="margin-top:10px">
+    <div class="chat-card">
+          <div class="chat-toolbar">
+            <div class="chat-channel-pills" role="tablist" aria-label="Salas do chat">
+              <button type="button" class="chat-pill active" data-chat-room="Geral">Geral</button>
+              <button type="button" class="chat-pill" data-chat-room="Resenha">Resenha</button>
+              <button type="button" class="chat-pill" data-chat-room="Partidas">Partidas</button>
+            </div>
+            <div class="chat-custom-controls">
+              <label for="chatStyleSelect">Estilo:</label>
+              <select id="chatStyleSelect" aria-label="Estilo das mensagens">
+                <option value="bubble">Balão</option>
+                <option value="compact">Compacto</option>
+              </select>
+              <label for="chatThemeSelect">Fundo:</label>
+              <select id="chatThemeSelect" aria-label="Fundo do chat">
+                <option value="default">Padrão</option>
+                <option value="arcade">Arcade</option>
+                <option value="minimal">Clean</option>
+              </select>
+            </div>
+          </div>
+          <div class="chat-subbar">
+            <div class="chat-subbar-group">
+              <label for="chatCustomTag" style="color:var(--muted);font-weight:700">Sua tag:</label>
+              <input id="chatCustomTag" type="text" maxlength="16" placeholder="Ex.: MVP, Rush, Pro..." style="width:110px">
+            </div>
+            <div class="chat-subbar-group">
+              <span style="color:var(--muted);font-weight:700">Reações ativas no chat</span>
+            </div>
+          </div>
+          <div class="chat-quick-bar" aria-label="Mensagens rápidas">
+            <button type="button" class="quick-chip" data-quick-msg="Bora jogar? 🔥">Bora jogar? 🔥</button>
+            <button type="button" class="quick-chip" data-quick-msg="GG demais! 👏">GG demais! 👏</button>
+            <button type="button" class="quick-chip" data-quick-msg="Quem tá on hoje?">Quem tá on hoje?</button>
+            <button type="button" class="quick-chip" data-quick-msg="Partida registrada! 🏆">Partida registrada! 🏆</button>
+          </div>
+          <div id="chatFeed" class="chat-feed bubble-mode">
+            <div class="muted" style="font-size:12px">Carregando mensagens do chat...</div>
+          </div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text" maxlength="280" placeholder="Mande uma mensagem para a N Squad..." autocomplete="off">
+            <button type="submit" id="chatSendBtn" class="primary" style="padding:10px 14px;font-size:12px">Enviar</button>
+          </form>
+          <div class="chat-counter">
+            <span id="chatRoomHint">Sala: Geral</span>
+            <span id="chatCharCount">0/280</span>
+          </div>
+        </div>
+  </div>
+</dialog>
+
+<!-- Modern Visual Settings Studio Dialog -->
+<dialog id="settingsDialog">
+  <div class="dialog-head">
+    <div class="dialog-title-wrap">
+      <div class="dialog-badge">⚙</div>
+      <div>
+        <h2 data-i18n="settingsTitle">Personalização</h2>
+      </div>
+    </div>
+    <button type="button" id="topCloseSettings" class="icon-close" aria-label="Fechar">✕</button>
+  </div>
+  <p class="setting-note" data-i18n="settingsIntro">Toque nas opções abaixo para transformar o visual do app. Tudo é salvo automaticamente no aparelho.</p>
+
+  <div class="settings-studio">
+    <!-- 1. Aparência & Idioma -->
+    <div class="setting-card">
+      <div class="setting-card-head">
+        <span class="setting-card-title">🌓 <span data-i18n="theme">Aparência</span></span>
+      </div>
+      <div class="pill-group" data-pref-group="theme">
+        <button type="button" class="pill-btn" data-pref-val="light" data-opt-theme="0">☀️ Claro</button>
+        <button type="button" class="pill-btn" data-pref-val="dark" data-opt-theme="1">🌙 Escuro</button>
+        <button type="button" class="pill-btn" data-pref-val="auto" data-opt-theme="2">📱 Auto</button>
+      </div>
+      <div style="margin-top:12px">
+        <div class="setting-card-head" style="margin-bottom:8px">
+          <span class="setting-card-title">🌐 <span data-i18n="language">Idioma do aplicativo</span></span>
+        </div>
+        <div class="pill-group" data-pref-group="language">
+          <button type="button" class="pill-btn" data-pref-val="pt">🇧🇷 Português</button>
+          <button type="button" class="pill-btn" data-pref-val="en">🇺🇸 English</button>
+          <button type="button" class="pill-btn" data-pref-val="es">🇪🇸 Español</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1b. Nickname do Jogador -->
+    <div class="setting-card">
+      <div class="setting-card-head">
+        <span class="setting-card-title">🏷️ Nickname / Nome no App</span>
+        <span id="currentNickPreview" class="setting-card-sub">Padrão</span>
+      </div>
+      <div class="setting-card-sub">Escolha como seu nome aparece no chat, ranking e saudação. Deixe em branco para usar seu nome original.</div>
+      <div class="nick-input-row">
+        <input id="nicknameInput" type="text" maxlength="20" placeholder="Ex.: L7, Mandrake, ProPlayer...">
+        <button type="button" id="saveNicknameBtn" class="primary" style="padding:9px 14px;font-size:12px">Salvar</button>
+        <button type="button" id="clearNicknameBtn" style="padding:9px 10px;font-size:12px">Limpar</button>
+      </div>
+    </div>
+
+    <!-- 2. Acessibilidade (Tudo escondido até clicar no botão Acessibilidade) -->
+    <div class="setting-card">
+      <button type="button" id="toggleAccessibilityBtn" class="acc-accordion-btn" aria-expanded="false" aria-controls="accessibilityPanel">
+        <span>♿ <span data-i18n="accessibility">Acessibilidade</span></span>
+        <span id="accChevron" style="font-size:12px;color:var(--accent)">▾ Abrir</span>
+      </button>
+
+      <div id="accessibilityPanel" class="acc-accordion-panel hidden">
+        <div class="setting-card-sub" style="margin-bottom:10px" data-i18n="accessibilitySub">Cores, fontes, leitura e exibição</div>
+
+      <div style="margin-bottom:12px">
+        <div class="setting-card-sub" style="font-weight:700;margin-bottom:6px">🎨 <span data-i18n="accentColor">Cor de destaque</span></div>
+        <div class="swatch-grid" data-pref-group="accent">
+          <button type="button" class="swatch-btn" data-pref-val="green">
+            <span class="swatch-dot" style="background:linear-gradient(135deg,#1e6b52,#38a17e)"></span>
+            <span data-opt-accent="0">Verde</span>
+          </button>
+          <button type="button" class="swatch-btn" data-pref-val="blue">
+            <span class="swatch-dot" style="background:linear-gradient(135deg,#1d5fa3,#4290e3)"></span>
+            <span data-opt-accent="1">Azul</span>
+          </button>
+          <button type="button" class="swatch-btn" data-pref-val="purple">
+            <span class="swatch-dot" style="background:linear-gradient(135deg,#6342a6,#936ee0)"></span>
+            <span data-opt-accent="2">Roxo</span>
+          </button>
+          <button type="button" class="swatch-btn" data-pref-val="orange">
+            <span class="swatch-dot" style="background:linear-gradient(135deg,#cc5518,#f07e43)"></span>
+            <span data-opt-accent="3">Laranja</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px">
+        <div class="setting-card-sub" style="font-weight:700;margin-bottom:6px">🔤 <span data-i18n="font">Estilo de fonte</span></div>
+        <div class="pill-group" data-pref-group="font">
+          <button type="button" class="pill-btn" data-pref-val="clean" data-opt-font="0">Padrão</button>
+          <button type="button" class="pill-btn" data-pref-val="rounded" data-opt-font="1" style="font-family:ui-rounded,sans-serif">Arredondada</button>
+          <button type="button" class="pill-btn" data-pref-val="serif" data-opt-font="2" style="font-family:Georgia,serif">Clássica</button>
+          <button type="button" class="pill-btn" data-pref-val="classic" data-opt-font="3" style="font-family:Arial,sans-serif">Simples</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px">
+        <div class="setting-card-sub" style="font-weight:700;margin-bottom:6px">🔠 <span data-i18n="textSize">Tamanho do texto</span></div>
+        <div class="pill-group" data-pref-group="size">
+          <button type="button" class="pill-btn" data-pref-val="small" data-opt-size="0">A- Pequeno</button>
+          <button type="button" class="pill-btn" data-pref-val="normal" data-opt-size="1">A Normal</button>
+          <button type="button" class="pill-btn" data-pref-val="large" data-opt-size="2">A+ Grande</button>
+          <button type="button" class="pill-btn" data-pref-val="xlarge" data-opt-size="3">A++ Extra</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px">
+        <div class="setting-card-sub" style="font-weight:700;margin-bottom:6px">↕️ <span data-i18n="lineSpacing">Espaçamento entre linhas</span></div>
+        <div class="pill-group" data-pref-group="spacing">
+          <button type="button" class="pill-btn" data-pref-val="compact" data-opt-spacing="0">Compacto</button>
+          <button type="button" class="pill-btn" data-pref-val="normal" data-opt-spacing="1">Normal</button>
+          <button type="button" class="pill-btn" data-pref-val="wide" data-opt-spacing="2">Amplo</button>
+        </div>
+      </div>
+
+      <div class="toggle-list">
+        <div class="toggle-row" role="switch" tabindex="0" aria-checked="false" data-toggle-pref="compact">
+          <div class="toggle-info">
+            <b data-i18n="compactMode">Modo compacto</b>
+            <small data-i18n="compactDesc">Exibe mais partidas e posições na tela</small>
+          </div>
+          <span class="switch-pill"></span>
+        </div>
+
+        <div class="toggle-row" role="switch" tabindex="0" aria-checked="false" data-toggle-pref="bold">
+          <div class="toggle-info">
+            <b data-i18n="boldText">Texto em negrito</b>
+            <small data-i18n="boldDesc">Deixa os textos mais encorpados e nítidos</small>
+          </div>
+          <span class="switch-pill"></span>
+        </div>
+
+        <div class="toggle-row" role="switch" tabindex="0" aria-checked="false" data-toggle-pref="contrast" data-on="high" data-off="normal">
+          <div class="toggle-info">
+            <b data-i18n="contrast">Contraste alto</b>
+            <small data-i18n="contrastDesc">Reforça bordas e leitura sob luz forte</small>
+          </div>
+          <span class="switch-pill"></span>
+        </div>
+
+        <div class="toggle-row" role="switch" tabindex="0" aria-checked="false" data-toggle-pref="motion" data-on="reduced" data-off="normal">
+          <div class="toggle-info">
+            <b data-i18n="motion">Reduzir animações</b>
+            <small data-i18n="motionDesc">Transições imediatas sem efeitos de movimento</small>
+          </div>
+          <span class="switch-pill"></span>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 3. Privacidade e Segurança -->
+    <div class="setting-card">
+      <div class="setting-card-head">
+        <span class="setting-card-title">🛡️ <span data-i18n="privacySecurity">Privacidade e Segurança</span></span>
+      </div>
+      <div class="info-kv">
+        <span data-i18n="privAccess">Acesso da liga</span>
+        <strong data-i18n="privAccessVal">5 jogadores autorizados</strong>
+      </div>
+      <div class="info-kv">
+        <span data-i18n="privStorage">Dados locais</span>
+        <strong data-i18n="privStorageVal">Apenas preferências visuais</strong>
+      </div>
+      <div class="info-kv">
+        <span data-i18n="privSession">Sessão ativa</span>
+        <strong id="privacyAccountInfo">Visitante</strong>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button type="button" id="clearCacheBtn" style="flex:1;padding:9px 12px;font-size:11px" data-i18n="clearLocalCache">Limpar cache local</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-footer">
+    <button type="button" id="resetSettingsBtn" class="danger-btn" data-i18n="restoreDefaults">Restaurar originais</button>
+    <button type="button" id="closeSettings" class="primary" data-i18n="close">Concluir</button>
+  </div>
+</dialog>
+
+<!-- Match Add / Edit Dialog -->
+<dialog id="matchDialog">
+  <div class="dialog-head">
+    <div class="dialog-title-wrap">
+      <div class="dialog-badge">🏆</div>
+      <h2 id="dialogTitle">Registrar partida</h2>
+    </div>
+    <button type="button" id="topCloseMatch" class="icon-close" aria-label="Fechar">✕</button>
+  </div>
+  <form id="matchForm">
+    <div class="field">
+      <label for="game" data-i18n="gameLabel">MODALIDADE</label>
+      <select id="game">
+        <option value="PS2">PS2</option>
+        <option value="Asphalt Legends">Asphalt Legends</option>
+        <option value="Free Fire">Free Fire</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="winner" data-i18n="winnerLabel">VENCEDOR (+3 PTS)</label>
+      <select id="winner"></select>
+    </div>
+    <div class="field">
+      <label for="loser" data-i18n="loserLabel">PERDEDOR (0 PTS)</label>
+      <select id="loser"></select>
+    </div>
+    <div id="dialogMessage" class="notice hidden"></div>
+    <div class="dialog-actions">
+      <button type="button" id="cancelDialog" data-i18n="cancel">Cancelar</button>
+      <button type="submit" class="primary" id="saveMatch" data-i18n="save">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+
 <script>
-const SUPABASE_URL='https://dlpqprkwylldcemzqfqa.supabase.co';
-const SUPABASE_KEY='sb_publishable_70pejDhhlsjOc8B0qd44aw_RVPA_7qg';
-const PLAYERS=['Lukinha','Wenderson','Biel','Daniel','Hudson'];
-const GAMES=['PS2','Asphalt Legends','Sinuca'];
-const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-let currentUser=null,player=null,isAdmin=false,matches=[],activeGame='PS2',channel=null,editingId=null;
-const $=id=>document.getElementById(id);
-function message(id,text,kind=''){const el=$(id);el.textContent=text;el.classList.remove('hidden','error','success');if(kind)el.classList.add(kind)}
-function hide(id){$(id).classList.add('hidden')}
-function setStatus(text,ok=false){$('status').textContent='● '+text;$('status').style.color=ok?'var(--green)':'var(--cyan)'}
-function showLogin(msg=''){ $('loginView').classList.remove('hidden');$('appView').classList.add('hidden');setStatus('DESCONECTADO');if(msg)message('loginMessage',msg,'error'); }
-function showApp(){ $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('hello').textContent=`Olá, ${player.name}${isAdmin?' • ADMIN':''}`;$('adminPanel').classList.toggle('hidden',!isAdmin);render();subscribeRealtime(); }
-async function loadProfile(user){const {data,error}=await client.from('players').select('id,name,is_admin,user_id').eq('user_id',user.id).single();if(error||!data)throw new Error('Esta conta não está autorizada na N Squad. Peça ao Daniel para conferir o vínculo do jogador.');if(data.user_id!==user.id||!PLAYERS.includes(data.name))throw new Error('Acesso negado: somente as cinco contas cadastradas da N Squad podem entrar.');player=data;isAdmin=data.name==='Daniel'&&data.is_admin===true;}
-async function loadMatches(){const {data,error}=await client.from('matches').select('id,game,winner_name,loser_name,recorded_by,created_at').order('created_at',{ascending:false}).limit(1000);if(error)throw error;matches=data||[];render();}
-function render(){if(!player)return;const list=matches.filter(m=>m.game===activeGame);const ranking=PLAYERS.map(name=>({name,wins:list.filter(m=>m.winner_name===name).length,losses:list.filter(m=>m.loser_name===name).length})).sort((a,b)=>b.wins-a.wins||a.losses-b.losses||a.name.localeCompare(b.name));$('ranking').innerHTML=ranking.map((p,i)=>`<div class="rank"><span class="rankno">${String(i+1).padStart(2,'0')}</span><span class="rankname">${escapeHtml(p.name)}${p.name===player.name?' <small class="muted">(você)</small>':''}</span><span class="stats"><span><b>${p.wins}</b> VIT.</span><span><b>${p.losses}</b> DER.</span></span></div>`).join('');$('matchCount').textContent=`${list.length} ${list.length===1?'partida':'partidas'}`;$('history').innerHTML=list.length?list.map(m=>`<article class="match"><div class="versus"><b>${escapeHtml(m.winner_name)}</b><span>VS</span><b>${escapeHtml(m.loser_name)}</b></div><div class="match-foot"><span>${formatDate(m.created_at)}</span>${isAdmin?`<button data-edit="${escapeHtml(m.id)}">CORRIGIR RESULTADO</button>`:''}</div></article>`).join(''):'<div class="notice">Nenhuma partida registrada neste jogo ainda.</div>';document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openMatch(b.dataset.edit)));document.querySelectorAll('[data-game]').forEach(b=>b.classList.toggle('active',b.dataset.game===activeGame));}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function formatDate(s){try{return new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}).format(new Date(s));}catch{return s||''}}
-function subscribeRealtime(){if(channel)client.removeChannel(channel);channel=client.channel('arena-matches').on('postgres_changes',{event:'*',schema:'public',table:'matches'},async()=>{try{await loadMatches();setStatus('AO VIVO',true)}catch(e){setStatus('FALHA AO ATUALIZAR')}}).subscribe(s=>{if(s==='SUBSCRIBED')setStatus('AO VIVO',true);else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')setStatus('RECONECTANDO')});}
-async function enterSession(session){try{currentUser=session.user;await loadProfile(currentUser);await loadMatches();showApp();}catch(e){await client.auth.signOut();player=null;showLogin(e.message)}}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginBtn');btn.disabled=true;btn.textContent='CONECTANDO...';hide('loginMessage');try{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await enterSession(data.session);}catch(err){message('loginMessage','Não foi possível entrar: '+err.message,'error')}finally{btn.disabled=false;btn.textContent='ENTRAR NA ARENA →'}});
-$('logoutBtn').addEventListener('click',async()=>{if(channel){await client.removeChannel(channel);channel=null}await client.auth.signOut();currentUser=null;player=null;matches=[];showLogin()});
-document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>{activeGame=b.dataset.game;render()}));
-function fillPlayers(){for(const id of ['winner','loser'])$(id).innerHTML=PLAYERS.map(p=>`<option>${p}</option>`).join('')}
-function openMatch(id=null){if(!isAdmin)return;editingId=id;const m=id?matches.find(x=>String(x.id)===String(id)):null;$('dialogTitle').textContent=m?'Corrigir partida':'Registrar partida';$('game').value=m?.game||activeGame;$('winner').value=m?.winner_name||PLAYERS[0];$('loser').value=m?.loser_name||PLAYERS[1];hide('dialogMessage');$('matchDialog').showModal()}
-$('addMatch').addEventListener('click',()=>openMatch());$('resetScore').addEventListener('click',async()=>{if(!isAdmin)return;const game=activeGame;if(!window.confirm(`ATENÇÃO: isso apagará TODAS as partidas e o histórico de ${game}, zerando o ranking dessa modalidade para todos. Essa ação não pode ser desfeita. Deseja continuar?`))return;const btn=$('resetScore');btn.disabled=true;btn.textContent='ZERANDO...';try{const {error}=await client.from('matches').delete().eq('game',game);if(error)throw error;await loadMatches();setStatus('PLACAR ZERADO',true);window.alert(`O placar e o histórico de ${game} foram zerados.`)}catch(err){window.alert('Não foi possível zerar: '+err.message+'\n\nPode ser necessário liberar DELETE para o administrador na política RLS de matches.')}finally{btn.disabled=false;btn.textContent='↻ ZERAR PLACAR DESTA MODALIDADE'}});$('cancelDialog').addEventListener('click',()=>$('matchDialog').close());
-$('matchForm').addEventListener('submit',async e=>{e.preventDefault();if(!isAdmin)return;const game=$('game').value,winner_name=$('winner').value,loser_name=$('loser').value;if(winner_name===loser_name){message('dialogMessage','Vencedor e perdedor devem ser diferentes.','error');return}const btn=$('saveMatch');btn.disabled=true;try{let result;if(editingId){result=await client.from('matches').update({game,winner_name,loser_name}).eq('id',editingId)}else{result=await client.from('matches').insert({game,winner_name,loser_name,recorded_by:currentUser.id})}if(result.error)throw result.error;$('matchDialog').close();await loadMatches();setStatus('AO VIVO',true)}catch(err){message('dialogMessage','Erro ao salvar: '+err.message,'error')}finally{btn.disabled=false}});
-fillPlayers();client.auth.getSession().then(({data,error})=>{if(error||!data.session){showLogin();return}enterSession(data.session)});client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){showLogin()}else if(event==='TOKEN_REFRESHED'&&session){currentUser=session.user}});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+// Credenciais públicas do projeto Supabase (anon/publishable key protegida por RLS no banco)
+const DEFAULT_SUPABASE_URL = 'https://dlpqprkwylldcemzqfqa.supabase.co';
+const DEFAULT_SUPABASE_KEY = 'sb_publishable_70pejDhhlsjOc8B0qd44aw_RVPA_7qg';
+const SUPABASE_URL = DEFAULT_SUPABASE_URL;
+const SUPABASE_KEY = DEFAULT_SUPABASE_KEY;
+
+const PLAYERS = Object.freeze(['Lukinha', 'Wenderson', 'Biel', 'Daniel', 'Hudson']);
+const GAMES = Object.freeze(['PS2', 'Asphalt Legends', 'Free Fire']);
+const LEAGUE_CONFIG_KEY = 'gamex-five-league-config-v1-3';
+const NOTICE_TTL_MS = 24 * 60 * 60 * 1000;
+
+function isNoticeValid(noticeText, createdAtMs) {
+  if (typeof noticeText !== 'string' || !noticeText.trim()) return false;
+  const ts = Number(createdAtMs);
+  if (!Number.isFinite(ts) || ts <= 0) return false;
+  return (Date.now() - ts) < NOTICE_TTL_MS;
+}
+
+function loadLeagueConfig() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LEAGUE_CONFIG_KEY) || '{}');
+    const pts = Number(raw.pointsPerWin);
+    const pointsPerWin = Number.isInteger(pts) && pts >= 1 && pts <= 50 ? pts : 3;
+    const defaultGame = GAMES.includes(raw.defaultGame) ? raw.defaultGame : 'PS2';
+    const rawNotice = typeof raw.notice === 'string' ? raw.notice.trim().slice(0, 140) : '';
+    const noticeCreatedAt = Number(raw.noticeCreatedAt) || 0;
+    const validNotice = isNoticeValid(rawNotice, noticeCreatedAt);
+    const notice = validNotice ? rawNotice : '';
+    const doublePoints = Boolean(raw.doublePoints);
+    const lockEntries = Boolean(raw.lockEntries);
+    return {
+      pointsPerWin,
+      defaultGame,
+      notice,
+      noticeCreatedAt: validNotice ? noticeCreatedAt : 0,
+      doublePoints,
+      lockEntries
+    };
+  } catch {
+    return {
+      pointsPerWin: 3,
+      defaultGame: 'PS2',
+      notice: '',
+      noticeCreatedAt: 0,
+      doublePoints: false,
+      lockEntries: false
+    };
+  }
+}
+
+function saveLeagueConfig() {
+  localStorage.setItem(LEAGUE_CONFIG_KEY, JSON.stringify(leagueConfig));
+}
+
+let leagueConfig = loadLeagueConfig();
+let selectedPlayerFilter = 'ALL';
+
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true
+  }
+});
+
+let currentUser = null;
+let player = null;
+let isAdmin = false;
+let matches = [];
+let activeGame = leagueConfig.defaultGame;
+let channel = null;
+let editingId = null;
+let viewMode = 'weekly';
+let isSubmittingMatch = false;
+let lastSubmissionSignature = '';
+let lastSubmissionTime = 0;
+
+const $ = id => document.getElementById(id);
+
+
+/* Saved Login Option Per Email (Local Device Convenience) */
+const SAVED_LOGIN_KEY = 'gamex-five-saved-login-v1-3';
+const SAVED_CREDS_MAP_KEY = 'gamex-five-saved-creds-map-v1-3';
+
+function loadSavedCredsMap() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVED_CREDS_MAP_KEY) || '{}');
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveCredsMap(mapObj) {
+  try {
+    localStorage.setItem(SAVED_CREDS_MAP_KEY, JSON.stringify(mapObj));
+  } catch {}
+}
+
+function applyPasswordForEmail(emailInputVal) {
+  const normEmail = String(emailInputVal || '').trim().toLowerCase();
+  const mapObj = loadSavedCredsMap();
+  const hint = $('savedCredHint');
+  const pwInput = $('password');
+  const cb = $('rememberLogin');
+
+  if (normEmail && Object.prototype.hasOwnProperty.call(mapObj, normEmail) && mapObj[normEmail]) {
+    if (pwInput) pwInput.value = String(mapObj[normEmail]);
+    if (cb) cb.checked = true;
+    if (hint) {
+      hint.textContent = `✓ Senha salva para ${normEmail}`;
+      hint.classList.remove('hidden');
+    }
+  } else {
+    if (hint) {
+      hint.textContent = '';
+      hint.classList.add('hidden');
+    }
+  }
+}
+
+function hydrateSavedLogin() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVED_LOGIN_KEY) || 'null');
+    const mapObj = loadSavedCredsMap();
+    const lastEmail = saved?.email ? String(saved.email).trim().toLowerCase() : Object.keys(mapObj)[0] || '';
+    if (!lastEmail) return;
+    if ($('email')) $('email').value = lastEmail;
+    applyPasswordForEmail(lastEmail);
+  } catch {}
+}
+
+function persistSavedLogin(emailVal, passwordVal, remember) {
+  const normEmail = String(emailVal || '').trim().toLowerCase();
+  if (!normEmail) return;
+  const mapObj = loadSavedCredsMap();
+  try {
+    if (remember) {
+      mapObj[normEmail] = passwordVal || '';
+      saveCredsMap(mapObj);
+      localStorage.setItem(SAVED_LOGIN_KEY, JSON.stringify({ email: normEmail, password: passwordVal || '' }));
+    } else {
+      delete mapObj[normEmail];
+      saveCredsMap(mapObj);
+      const last = JSON.parse(localStorage.getItem(SAVED_LOGIN_KEY) || 'null');
+      if (last && String(last.email || '').toLowerCase() === normEmail) {
+        localStorage.removeItem(SAVED_LOGIN_KEY);
+      }
+    }
+  } catch {}
+}
+
+$('email')?.addEventListener('input', e => {
+  applyPasswordForEmail(e.target.value);
+});
+$('email')?.addEventListener('change', e => {
+  applyPasswordForEmail(e.target.value);
+});
+
+/* Real-Time Squad Chat (Rooms, Style Customization, Reactions, Realtime + Local Fallback) */
+const CHAT_LOCAL_KEY = 'gamex-five-chat-local-v1-3';
+const CHAT_PREFS_KEY = 'gamex-five-chat-prefs-v1-3';
+const CHAT_LIKES_KEY = 'gamex-five-chat-likes-v1-3';
+const CHAT_ROOMS = ['Geral', 'Resenha', 'Partidas'];
+let chatMessages = [];
+let chatChannel = null;
+let chatTableUnavailable = false;
+let activeChatRoom = 'Geral';
+let chatStyleMode = 'bubble';
+let chatThemeMode = 'default';
+let chatCustomTag = '';
+let likedChatIds = new Set();
+let firedChatIds = new Set();
+let reportedChatIds = new Set();
+
+function loadChatPrefs() {
+  try {
+    const p = JSON.parse(localStorage.getItem(CHAT_PREFS_KEY) || '{}');
+    if (CHAT_ROOMS.includes(p.room)) activeChatRoom = p.room;
+    if (p.style === 'compact' || p.style === 'bubble') chatStyleMode = p.style;
+    if (['default', 'arcade', 'minimal'].includes(p.theme)) chatThemeMode = p.theme;
+    if (typeof p.tag === 'string') chatCustomTag = p.tag.slice(0, 16);
+  } catch {}
+  try {
+    const likes = JSON.parse(localStorage.getItem(CHAT_LIKES_KEY) || '[]');
+    if (Array.isArray(likes)) likedChatIds = new Set(likes.map(String));
+  } catch {}
+  try {
+    const fires = JSON.parse(localStorage.getItem('gamex-five-chat-fires-v1-3') || '[]');
+    if (Array.isArray(fires)) firedChatIds = new Set(fires.map(String));
+  } catch {}
+}
+
+function saveChatPrefs() {
+  try {
+    localStorage.setItem(
+      CHAT_PREFS_KEY,
+      JSON.stringify({ room: activeChatRoom, style: chatStyleMode, theme: chatThemeMode, tag: chatCustomTag })
+    );
+  } catch {}
+}
+
+function saveFiredChatIds() {
+  try {
+    localStorage.setItem('gamex-five-chat-fires-v1-3', JSON.stringify(Array.from(firedChatIds)));
+  } catch {}
+}
+
+function loadReportedChatIds() {
+  try {
+    const rep = JSON.parse(localStorage.getItem('gamex-five-chat-reported-v1-3') || '[]');
+    if (Array.isArray(rep)) reportedChatIds = new Set(rep.map(String));
+  } catch {}
+}
+
+function saveReportedChatIds() {
+  try {
+    localStorage.setItem('gamex-five-chat-reported-v1-3', JSON.stringify(Array.from(reportedChatIds)));
+  } catch {}
+}
+
+async function deleteChatMessage(msgId) {
+  const target = chatMessages.find(m => String(m.id) === String(msgId));
+  if (!target) return;
+  const isMine = player && target.sender_name === player.name;
+  if (!isMine && !isAdmin) {
+    showToast('Você só pode apagar suas próprias mensagens.', 'error');
+    return;
+  }
+  const confirmed = await customConfirm({
+    title: 'Apagar mensagem',
+    message: 'Deseja apagar esta mensagem do chat da N Squad?',
+    confirmText: 'Apagar',
+    cancelText: tr('cancel'),
+    danger: true
+  });
+  if (!confirmed) return;
+
+  try {
+    if (!chatTableUnavailable && !String(msgId).startsWith('local-')) {
+      const { error } = await client.from('squad_messages').delete().eq('id', target.id);
+      if (error) throw error;
+    }
+    chatMessages = chatMessages.filter(m => String(m.id) !== String(msgId));
+    saveLocalChatFallback(chatMessages);
+    renderChatMessages();
+    showToast('Mensagem apagada.', 'success');
+  } catch (err) {
+    showToast('Não foi possível apagar no servidor: ' + err.message, 'error');
+  }
+}
+
+async function reportChatMessage(msgId) {
+  const target = chatMessages.find(m => String(m.id) === String(msgId));
+  if (!target) return;
+  const confirmed = await customConfirm({
+    title: 'Denunciar mensagem',
+    message: `Marcar a mensagem de ${target.sender_name || 'jogador'} como denúncia?`,
+    confirmText: 'Denunciar',
+    cancelText: tr('cancel'),
+    danger: true
+  });
+  if (!confirmed) return;
+
+  reportedChatIds.add(String(msgId));
+  saveReportedChatIds();
+  renderChatMessages();
+  showToast('Mensagem marcada como denunciada.', 'success');
+}
+
+function saveLikedChatIds() {
+  try {
+    localStorage.setItem(CHAT_LIKES_KEY, JSON.stringify(Array.from(likedChatIds)));
+  } catch {}
+}
+
+function parseRoomAndBody(rawMessage) {
+  const txt = String(rawMessage || '');
+  const match = txt.match(/^\[(Geral|Resenha|Partidas)\]\s*([\s\S]*)$/);
+  if (match) {
+    return { room: match[1], text: match[2] };
+  }
+  return { room: 'Geral', text: txt };
+}
+
+function applyChatUiPrefs() {
+  document.querySelectorAll('[data-chat-room]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.chatRoom === activeChatRoom);
+  });
+  if ($('chatStyleSelect')) {
+    $('chatStyleSelect').value = chatStyleMode;
+  }
+  if ($('chatThemeSelect')) {
+    $('chatThemeSelect').value = chatThemeMode;
+  }
+  if ($('chatCustomTag') && document.activeElement !== $('chatCustomTag')) {
+    $('chatCustomTag').value = chatCustomTag;
+  }
+  const feed = $('chatFeed');
+  if (feed) {
+    feed.classList.toggle('bubble-mode', chatStyleMode === 'bubble');
+    feed.classList.toggle('compact-mode', chatStyleMode === 'compact');
+    feed.classList.toggle('theme-arcade', chatThemeMode === 'arcade');
+    feed.classList.toggle('theme-minimal', chatThemeMode === 'minimal');
+  }
+  if ($('chatRoomHint')) {
+    $('chatRoomHint').textContent = `Sala: ${activeChatRoom}`;
+  }
+  updateChatCounter();
+}
+
+function updateChatCounter() {
+  const input = $('chatInput');
+  const counter = $('chatCharCount');
+  if (input && counter) {
+    counter.textContent = `${input.value.length}/280`;
+  }
+}
+
+function loadLocalChatFallback() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CHAT_LOCAL_KEY) || '[]');
+    return Array.isArray(raw) ? raw.slice(-80) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalChatFallback(list) {
+  try {
+    localStorage.setItem(CHAT_LOCAL_KEY, JSON.stringify(list.slice(-80)));
+  } catch {}
+}
+
+const EMOJI_KEYBOARD_CATEGORIES = {
+  'Rostos': ['😂','🤣','😍','🤩','😎','🥳','😭','😡','🤯','🫡','🤔','🙄','🤡','😈','🥺','😬','😴','🤪','🤠','😇','🥶'],
+  'Mãos & Gestos': ['👍','👎','👏','🙌','🤝','✌️','🤞','👌','🤙','💪','🙏','👊','🫶','🤟','🖐️','💅','🫡','👐','🤌','👋','🖕'],
+  'Gaming & Vibes': ['🔥','⚡','🏆','🎮','👑','💥','🚀','🎯','💎','💯','🥂','🍻','🎉','🔊','🌟','🛸','⚔️','🛡️','🏁','🎲','🍿'],
+  'Corações': ['❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💖','💕','💞','💓','💗','💘','💝','💔','❤️‍🔥','❣️','💟','🫀']
+};
+const CHAT_REACTIONS_STORAGE_KEY = 'gamex-five-chat-reactions-v1-3';
+let chatReactionsMap = {};
+let activeEmojiPickerMsgId = null;
+let activeEmojiCategory = 'Rostos';
+
+function loadChatReactionsMap() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CHAT_REACTIONS_STORAGE_KEY) || '{}');
+    if (raw && typeof raw === 'object') chatReactionsMap = raw;
+  } catch {}
+}
+
+function saveChatReactionsMap() {
+  try {
+    localStorage.setItem(CHAT_REACTIONS_STORAGE_KEY, JSON.stringify(chatReactionsMap));
+  } catch {}
+}
+
+function toggleMessageEmojiReaction(msgId, emoji) {
+  if (!msgId || !emoji) return;
+  const current = Array.isArray(chatReactionsMap[msgId]) ? chatReactionsMap[msgId].slice() : [];
+  const idx = current.indexOf(emoji);
+  if (idx >= 0) current.splice(idx, 1);
+  else current.push(emoji);
+  if (current.length) chatReactionsMap[msgId] = current;
+  else delete chatReactionsMap[msgId];
+  saveChatReactionsMap();
+  renderChatMessages();
+}
+
+function closeEmojiKeyboard() {
+  activeEmojiPickerMsgId = null;
+  const pop = $('emojiKeyboardPopover');
+  if (pop) pop.classList.add('hidden');
+}
+
+function openEmojiKeyboardForButton(msgId, anchorBtn) {
+  const pop = $('emojiKeyboardPopover');
+  if (!pop || !anchorBtn) return;
+  if (activeEmojiPickerMsgId === msgId && !pop.classList.contains('hidden')) {
+    closeEmojiKeyboard();
+    return;
+  }
+  activeEmojiPickerMsgId = msgId;
+  const pickedList = Array.isArray(chatReactionsMap[msgId]) ? chatReactionsMap[msgId] : [];
+  const catNames = Object.keys(EMOJI_KEYBOARD_CATEGORIES);
+  const emojis = EMOJI_KEYBOARD_CATEGORIES[activeEmojiCategory] || EMOJI_KEYBOARD_CATEGORIES['Rostos'];
+
+  pop.innerHTML = `
+    <div class="emoji-kb-head">
+      <span>Reações • Teclado de Emojis</span>
+      <button type="button" id="closeEmojiKbBtn" style="padding:2px 7px;font-size:11px;border-radius:8px">✕</button>
+    </div>
+    <div class="emoji-kb-tabs">
+      ${catNames.map(c => `<button type="button" class="emoji-kb-tab ${c === activeEmojiCategory ? 'active' : ''}" data-emoji-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('')}
+    </div>
+    <div class="emoji-kb-grid">
+      ${emojis.map(em => {
+        const isPicked = pickedList.includes(em);
+        return `<button type="button" class="emoji-choice-btn ${isPicked ? 'picked' : ''}" data-emoji-pick="${escapeHtml(em)}" aria-label="Reagir com ${escapeHtml(em)}">${em}</button>`;
+      }).join('')}
+    </div>
+  `;
+
+  pop.classList.remove('hidden');
+  const rect = anchorBtn.getBoundingClientRect();
+  const popWidth = Math.min(310, window.innerWidth - 24);
+  const left = Math.max(12, Math.min(window.innerWidth - popWidth - 12, rect.left - popWidth + rect.width));
+  const top = Math.max(12, Math.min(window.innerHeight - 245, rect.bottom + 6));
+  pop.style.left = left + 'px';
+  pop.style.top = top + 'px';
+
+  pop.querySelector('#closeEmojiKbBtn')?.addEventListener('click', e => {
+    e.stopPropagation();
+    closeEmojiKeyboard();
+  });
+
+  pop.querySelectorAll('[data-emoji-cat]').forEach(tabBtn => {
+    tabBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      activeEmojiCategory = tabBtn.dataset.emojiCat;
+      openEmojiKeyboardForButton(msgId, anchorBtn);
+    });
+  });
+
+  pop.querySelectorAll('[data-emoji-pick]').forEach(emBtn => {
+    emBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      toggleMessageEmojiReaction(msgId, emBtn.dataset.emojiPick);
+      const updatedAnchor = document.querySelector(`[data-emoji-open="${CSS.escape(msgId)}"]`) || anchorBtn;
+      openEmojiKeyboardForButton(msgId, updatedAnchor);
+    });
+  });
+}
+
+document.addEventListener('click', e => {
+  const pop = $('emojiKeyboardPopover');
+  if (!pop || pop.classList.contains('hidden')) return;
+  if (!pop.contains(e.target) && !e.target.closest('[data-emoji-open]')) {
+    closeEmojiKeyboard();
+  }
+});
+
+function renderChatMessages() {
+  const feed = $('chatFeed');
+  if (!feed) return;
+  applyChatUiPrefs();
+
+  const roomMessages = chatMessages.filter(m => parseRoomAndBody(m.message).room === activeChatRoom);
+  if (!roomMessages.length) {
+    feed.innerHTML = `<div class="muted" style="font-size:12px">Nenhuma mensagem na sala ${escapeHtml(activeChatRoom)} ainda. Mande a primeira!</div>`;
+    return;
+  }
+  feed.innerHTML = roomMessages
+    .slice(-60)
+    .map(m => {
+      const msgId = String(m.id ?? '');
+      const rawSender = m.sender_name || 'Jogador';
+      const isMine = player && rawSender === player.name;
+      const displaySender = escapeHtml(isMine ? getDisplayNameForPlayer(rawSender) : rawSender);
+      const timeStr = m.created_at ? formatDate(m.created_at) : '';
+      const parsed = parseRoomAndBody(m.message || '');
+      const isLiked = likedChatIds.has(msgId);
+      const isFired = firedChatIds.has(msgId);
+      const likesCount = (isLiked ? 1 : 0);
+      const firesCount = (isFired ? 1 : 0);
+      const customEmojis = Array.isArray(chatReactionsMap[msgId]) ? chatReactionsMap[msgId] : [];
+      const isReported = reportedChatIds.has(msgId);
+      const canDelete = Boolean(isMine || isAdmin);
+      const tagMatch = parsed.text.match(/^<([^>]{1,16})>\s*([\s\S]*)$/);
+      const customTagHtml = tagMatch ? `<span class="chat-tag-badge">${escapeHtml(tagMatch[1])}</span>` : '';
+      const cleanBody = tagMatch ? tagMatch[2] : parsed.text;
+      return `
+        <div class="chat-msg ${isMine ? 'mine' : ''}">
+          <div class="chat-msg-head">
+            <span><strong>${displaySender}${isMine ? ' (você)' : ''}</strong> <span class="chat-tag-badge">${escapeHtml(parsed.room)}</span>${customTagHtml}</span>
+            <span class="chat-msg-meta-right">
+              <span>${escapeHtml(timeStr)}</span>
+              <span class="chat-react-row">
+                <button type="button" class="chat-emoji-btn ${isLiked ? 'active' : ''}" data-chat-like="${escapeHtml(msgId)}" aria-label="Curtir mensagem">♥ ${likesCount}</button>
+                <button type="button" class="chat-emoji-btn ${isFired ? 'active' : ''}" data-chat-fire="${escapeHtml(msgId)}" aria-label="Reagir com fogo">🔥 ${firesCount}</button>
+                <button type="button" class="emoji-add-btn" data-emoji-open="${escapeHtml(msgId)}" aria-label="Mais emojis">+😀</button>
+              </span>
+            </span>
+          </div>
+          <div class="chat-msg-body">${escapeHtml(cleanBody)}</div>
+          ${customEmojis.length ? `<div class="chat-reactions-strip">${customEmojis.map(em => `<button type="button" class="chat-emoji-btn active" data-emoji-toggle-id="${escapeHtml(msgId)}" data-emoji-val="${escapeHtml(em)}">${escapeHtml(em)} 1</button>`).join('')}</div>` : ''}
+          ${isReported ? '<div class="chat-reported-note">⚑ Mensagem denunciada por você</div>' : ''}
+          <div class="chat-msg-actions">
+            ${!isMine ? `<button type="button" class="chat-action-mini rep ${isReported ? 'reported' : ''}" data-chat-report="${escapeHtml(msgId)}">${isReported ? 'Denunciada' : '⚑ Denunciar'}</button>` : ''}
+            ${canDelete ? `<button type="button" class="chat-action-mini del" data-chat-delete="${escapeHtml(msgId)}">🗑 Apagar mensagem</button>` : ''}
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+  feed.scrollTop = feed.scrollHeight;
+
+  feed.querySelectorAll('[data-chat-like]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.chatLike;
+      if (!id) return;
+      if (likedChatIds.has(id)) likedChatIds.delete(id);
+      else likedChatIds.add(id);
+      saveLikedChatIds();
+      renderChatMessages();
+    });
+  });
+
+  feed.querySelectorAll('[data-chat-fire]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.chatFire;
+      if (!id) return;
+      if (firedChatIds.has(id)) firedChatIds.delete(id);
+      else firedChatIds.add(id);
+      saveFiredChatIds();
+      renderChatMessages();
+    });
+  });
+
+  feed.querySelectorAll('[data-emoji-open]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const id = btn.dataset.emojiOpen;
+      if (!id) return;
+      openEmojiKeyboardForButton(id, btn);
+    });
+  });
+
+  feed.querySelectorAll('[data-emoji-toggle-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.emojiToggleId;
+      const em = btn.dataset.emojiVal;
+      if (!id || !em) return;
+      toggleMessageEmojiReaction(id, em);
+    });
+  });
+
+  feed.querySelectorAll('[data-chat-delete]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.chatDelete;
+      if (!id) return;
+      await deleteChatMessage(id);
+    });
+  });
+
+  feed.querySelectorAll('[data-chat-report]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.chatReport;
+      if (!id) return;
+      await reportChatMessage(id);
+    });
+  });
+}
+
+async function loadChatMessages() {
+  if (!player) return;
+  try {
+    const { data, error } = await client
+      .from('squad_messages')
+      .select('id,sender_name,message,created_at')
+      .order('created_at', { ascending: true })
+      .limit(80);
+    if (error) throw error;
+    chatTableUnavailable = false;
+    chatMessages = Array.isArray(data) ? data : [];
+    saveLocalChatFallback(chatMessages);
+  } catch {
+    chatTableUnavailable = true;
+    chatMessages = loadLocalChatFallback();
+  }
+  renderChatMessages();
+}
+
+function subscribeChatRealtime() {
+  if (chatChannel) {
+    client.removeChannel(chatChannel);
+    chatChannel = null;
+  }
+  if (!player || chatTableUnavailable) return;
+  chatChannel = client
+    .channel('gamex-five-squad-chat')
+    .on(
+      'postgres_changes',
+      { event: 'INSERT', schema: 'public', table: 'squad_messages' },
+      payload => {
+        const row = payload?.new;
+        if (!row) return;
+        const exists = chatMessages.some(item => String(item.id) === String(row.id));
+        if (!exists) {
+          chatMessages.push(row);
+          saveLocalChatFallback(chatMessages);
+          renderChatMessages();
+        }
+      }
+    )
+    .on(
+      'postgres_changes',
+      { event: 'DELETE', schema: 'public', table: 'squad_messages' },
+      payload => {
+        const oldRow = payload?.old;
+        if (!oldRow || oldRow.id === undefined) return;
+        chatMessages = chatMessages.filter(item => String(item.id) !== String(oldRow.id));
+        saveLocalChatFallback(chatMessages);
+        renderChatMessages();
+      }
+    )
+    .subscribe();
+}
+
+document.querySelectorAll('[data-chat-room]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const room = btn.dataset.chatRoom;
+    if (!CHAT_ROOMS.includes(room)) return;
+    activeChatRoom = room;
+    saveChatPrefs();
+    renderChatMessages();
+  });
+});
+
+$('chatStyleSelect')?.addEventListener('change', e => {
+  chatStyleMode = e.target.value === 'compact' ? 'compact' : 'bubble';
+  saveChatPrefs();
+  renderChatMessages();
+});
+
+$('chatThemeSelect')?.addEventListener('change', e => {
+  chatThemeMode = ['default', 'arcade', 'minimal'].includes(e.target.value) ? e.target.value : 'default';
+  saveChatPrefs();
+  renderChatMessages();
+});
+
+$('chatCustomTag')?.addEventListener('input', e => {
+  chatCustomTag = String(e.target.value || '').slice(0, 16);
+  saveChatPrefs();
+});
+
+document.querySelectorAll('[data-quick-msg]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const input = $('chatInput');
+    if (!input) return;
+    input.value = btn.dataset.quickMsg || '';
+    updateChatCounter();
+    input.focus();
+  });
+});
+
+$('chatInput')?.addEventListener('input', updateChatCounter);
+
+$('chatForm')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!player || !currentUser) return;
+  const input = $('chatInput');
+  const sendBtn = $('chatSendBtn');
+  if (!input || !sendBtn) return;
+  const cleanText = input.value.trim().slice(0, 240);
+  if (!cleanText) return;
+  const cleanTag = String(chatCustomTag || '').trim().replace(/[<>]/g, '').slice(0, 16);
+  const tagPrefix = cleanTag ? `<${cleanTag}> ` : '';
+  const formattedMessage = `[${activeChatRoom}] ${tagPrefix}${cleanText}`.slice(0, 280);
+
+  sendBtn.disabled = true;
+  try {
+    if (!chatTableUnavailable) {
+      const { data, error } = await client
+        .from('squad_messages')
+        .insert({
+          sender_name: player.name,
+          message: formattedMessage,
+          sender_id: currentUser.id
+        })
+        .select('id,sender_name,message,created_at')
+        .single();
+      if (error) throw error;
+      if (data && !chatMessages.some(item => String(item.id) === String(data.id))) {
+        chatMessages.push(data);
+        saveLocalChatFallback(chatMessages);
+        renderChatMessages();
+      }
+    } else {
+      const localMsg = {
+        id: 'local-' + Date.now(),
+        sender_name: player.name,
+        message: formattedMessage,
+        created_at: new Date().toISOString()
+      };
+      chatMessages.push(localMsg);
+      saveLocalChatFallback(chatMessages);
+      renderChatMessages();
+    }
+    input.value = '';
+    updateChatCounter();
+  } catch {
+    const localMsg = {
+      id: 'local-' + Date.now(),
+      sender_name: player.name,
+      message: formattedMessage,
+      created_at: new Date().toISOString()
+    };
+    chatMessages.push(localMsg);
+    saveLocalChatFallback(chatMessages);
+    renderChatMessages();
+    input.value = '';
+    updateChatCounter();
+    showToast('Mensagem enviada localmente (configure a tabela squad_messages no Supabase para sincronizar entre celulares).', 'default', 4000);
+  } finally {
+    sendBtn.disabled = false;
+    input.focus();
+  }
+});
+
+$('toggleAccessibilityBtn')?.addEventListener('click', () => {
+  const panel = $('accessibilityPanel');
+  const btn = $('toggleAccessibilityBtn');
+  const chev = $('accChevron');
+  if (!panel || !btn) return;
+  const willOpen = panel.classList.contains('hidden');
+  panel.classList.toggle('hidden', !willOpen);
+  btn.setAttribute('aria-expanded', String(willOpen));
+  if (chev) chev.textContent = willOpen ? '▴ Fechar' : '▾ Abrir';
+});
+
+/* In-app Toast Notification (Replaces native alert) */
+function showToast(text, type = 'default', duration = 3200) {
+  const container = $('toastContainer');
+  if (!container) return;
+  const item = document.createElement('div');
+  item.className = 'toast' + (type === 'success' ? ' toast-success' : type === 'error' ? ' toast-error' : '');
+  const icon = type === 'success' ? '✓' : type === 'error' ? '!' : '•';
+  item.innerHTML = `<span style="font-weight:900">${icon}</span><span>${escapeHtml(text)}</span>`;
+  container.appendChild(item);
+  setTimeout(() => {
+    item.style.opacity = '0';
+    item.style.transition = 'opacity 0.2s ease';
+    setTimeout(() => item.remove(), 220);
+  }, duration);
+}
+
+/* Custom Confirmation Dialog (Replaces native confirm) */
+function customConfirm({ title, message, confirmText, cancelText, danger = false }) {
+  return new Promise(resolve => {
+    const dialog = $('confirmDialog');
+    const badge = $('confirmBadge');
+    const okBtn = $('confirmOkBtn');
+    const cancelBtn = $('confirmCancelBtn');
+
+    $('confirmTitle').textContent = title || tr('confirmTitle');
+    $('confirmMessage').textContent = message || '';
+    okBtn.textContent = confirmText || tr('confirmBtn');
+    cancelBtn.textContent = cancelText || tr('cancel');
+
+    badge.classList.toggle('danger', danger);
+    badge.textContent = danger ? '!' : '?';
+    okBtn.className = danger ? 'danger-btn' : 'primary';
+
+    const cleanup = result => {
+      okBtn.removeEventListener('click', onOk);
+      cancelBtn.removeEventListener('click', onCancel);
+      dialog.removeEventListener('cancel', onDialogCancel);
+      if (dialog.open) dialog.close();
+      resolve(result);
+    };
+
+    const onOk = () => cleanup(true);
+    const onCancel = () => cleanup(false);
+    const onDialogCancel = e => {
+      e.preventDefault();
+      cleanup(false);
+    };
+
+    okBtn.addEventListener('click', onOk);
+    cancelBtn.addEventListener('click', onCancel);
+    dialog.addEventListener('cancel', onDialogCancel);
+
+    dialog.showModal();
+  });
+}
+
+
+/* Custom Player Nickname Mechanism */
+const NICKNAME_KEY = 'gamex-five-nickname-v1-3';
+let customNickname = '';
+
+function loadCustomNickname() {
+  try {
+    const raw = localStorage.getItem(NICKNAME_KEY) || '';
+    customNickname = String(raw).trim().slice(0, 20);
+  } catch {
+    customNickname = '';
+  }
+}
+
+function saveCustomNickname(val) {
+  customNickname = String(val || '').trim().slice(0, 20);
+  try {
+    if (customNickname) localStorage.setItem(NICKNAME_KEY, customNickname);
+    else localStorage.removeItem(NICKNAME_KEY);
+  } catch {}
+  syncNicknameUI();
+  if (player) {
+    $('hello').textContent = `Olá, ${getDisplayNameForPlayer(player.name)}${isAdmin ? ' • Administrador' : ''}`;
+    render();
+    renderChatMessages();
+  }
+}
+
+function getDisplayNameForPlayer(canonicalName) {
+  if (!canonicalName) return 'Jogador';
+  if (player && canonicalName === player.name && customNickname) {
+    return customNickname;
+  }
+  return canonicalName;
+}
+
+function syncNicknameUI() {
+  if ($('nicknameInput') && document.activeElement !== $('nicknameInput')) {
+    $('nicknameInput').value = customNickname;
+  }
+  if ($('currentNickPreview')) {
+    $('currentNickPreview').textContent = customNickname ? `Ativo: ${customNickname}` : 'Padrão';
+  }
+}
+
+$('saveNicknameBtn')?.addEventListener('click', () => {
+  const val = ($('nicknameInput')?.value || '').trim().slice(0, 20);
+  saveCustomNickname(val);
+  showToast(val ? `Nickname atualizado para "${val}".` : 'Nickname removido; nome original restaurado.', 'success');
+});
+
+$('clearNicknameBtn')?.addEventListener('click', () => {
+  saveCustomNickname('');
+  showToast('Nome original restaurado.', 'success');
+});
+
+/* Settings & Visual Studio Preferences */
+const SETTINGS_KEY = 'gamex-five-preferences-v1-3';
+const DEFAULT_PREFS = Object.freeze({
+  theme: 'light',
+  accent: 'green',
+  font: 'clean',
+  size: 'normal',
+  bold: 'false',
+  spacing: 'normal',
+  compact: 'false',
+  contrast: 'normal',
+  motion: 'normal',
+  language: 'pt'
+});
+
+const ALLOWED_PREF_VALUES = {
+  theme: ['light', 'dark', 'auto'],
+  accent: ['green', 'blue', 'purple', 'orange'],
+  font: ['clean', 'rounded', 'serif', 'classic'],
+  size: ['small', 'normal', 'large', 'xlarge'],
+  bold: ['true', 'false'],
+  spacing: ['compact', 'normal', 'wide'],
+  compact: ['true', 'false'],
+  contrast: ['normal', 'high'],
+  motion: ['normal', 'reduced'],
+  language: ['pt', 'en', 'es']
+};
+
+function sanitizePrefs(raw) {
+  const clean = { ...DEFAULT_PREFS };
+  if (!raw || typeof raw !== 'object') return clean;
+  for (const key of Object.keys(DEFAULT_PREFS)) {
+    const val = String(raw[key] ?? '');
+    if (ALLOWED_PREF_VALUES[key]?.includes(val)) {
+      clean[key] = val;
+    }
+  }
+  return clean;
+}
+
+const translations = {
+  pt: {
+    heroLogin: 'SUA PRÓXIMA VITÓRIA COMEÇA AQUI.',
+    loginIntro: 'A liga oficial do grupo. Entre com sua conta para acompanhar partidas, pontos e rankings.',
+    privateAccounts: 'Área exclusiva dos cinco jogadores autorizados. Não há cadastro público.',
+    scoringNote: 'Cada vitória vale 3 pontos. Derrotas valem 0. A semana vai de segunda a domingo.',
+    leagueCenter: 'CENTRAL DA LIGA',
+    logout: 'SAIR',
+    restricted: 'N SQUAD • ACESSO RESTRITO',
+    loginTitle: 'Entrar na Gamex Five',
+    email: 'E-MAIL',
+    password: 'SENHA',
+    enterLeague: 'ENTRAR NA LIGA →',
+    playerIdentification: 'IDENTIFICAÇÃO DO JOGADOR',
+    matchHistory: 'HISTÓRICO DE PARTIDAS',
+    previousWeeks: 'SEMANAS ANTERIORES',
+    adminPanel: '★ PAINEL DO ADMINISTRADOR',
+    adminHint: 'Somente Daniel pode registrar, corrigir ou excluir partidas.',
+    addResult: '＋ REGISTRAR RESULTADO',
+    resetGame: '↻ ZERAR MODALIDADE',
+    resetWeekly: '🗓️ ZERAR SEMANAL',
+    resetMonthly: '📅 ZERAR MENSAL',
+    settingsTitle: 'Personalização',
+    settingsIntro: 'Toque nas opções abaixo para transformar o visual do app. Tudo é salvo automaticamente no aparelho.',
+    theme: 'Aparência',
+    accentColor: 'Cor de destaque',
+    font: 'Estilo de fonte',
+    textSize: 'Tamanho do texto',
+    lineSpacing: 'Espaçamento entre linhas',
+    visualSwitches: 'Leitura e exibição',
+    compactMode: 'Modo compacto',
+    compactDesc: 'Exibe mais partidas e posições na tela',
+    boldText: 'Texto em negrito',
+    boldDesc: 'Deixa os textos mais encorpados e nítidos',
+    contrast: 'Contraste alto',
+    contrastDesc: 'Reforça bordas e leitura sob luz forte',
+    motion: 'Reduzir animações',
+    motionDesc: 'Transições imediatas sem efeitos de movimento',
+    language: 'Idioma do aplicativo',
+    restoreDefaults: 'Restaurar originais',
+    close: 'Concluir',
+    weekly: 'SEMANA',
+    overall: 'GERAL',
+    byGame: 'POR JOGO',
+    weeklyTitle: 'RANKING DA SEMANA',
+    overallTitle: 'RANKING GERAL',
+    gameTitle: 'RANKING • ',
+    live: 'AO VIVO',
+    wins: 'vitórias',
+    losses: 'derrotas',
+    points: 'PONTOS',
+    archive: 'ARQUIVO',
+    noMatches: 'Nenhuma partida registrada neste período.',
+    editBtn: 'Corrigir',
+    deleteBtn: 'Excluir',
+    cancel: 'Cancelar',
+    save: 'Confirmar',
+    confirmTitle: 'Confirmar operação',
+    confirmBtn: 'Confirmar',
+    gameLabel: 'MODALIDADE',
+    winnerLabel: 'VENCEDOR (+3 PTS)',
+    loserLabel: 'PERDEDOR (0 PTS)',
+    addMatchTitle: 'Registrar partida',
+    editMatchTitle: 'Corrigir partida',
+    statPos: 'Posição',
+    statPts: 'Pontos',
+    statMatches: 'Partidas',
+    aboutAppTitle: 'SOBRE A GAMEX FIVE',
+    aboutAppDesc: 'Central privada da N Squad para registrar partidas, acompanhar pontuações semanais, mensais e gerais, comparar confrontos diretos entre jogadores e manter o histórico oficial da liga em PS2, Asphalt Legends e Free Fire.',
+    h2hTitle: 'CONFRONTO DIRETO (H2H)',
+    playerTools: 'FUNÇÕES DO JOGADOR',
+    h2hDesc: 'Compare o desempenho histórico entre dois jogadores no recorte atual.',
+    accessibility: 'Acessibilidade',
+    accessibilitySub: 'Cores, fontes e leitura',
+    privacySecurity: 'Privacidade e Segurança',
+    privAccess: 'Acesso da liga',
+    privAccessVal: '5 jogadores autorizados',
+    privStorage: 'Dados locais',
+    privStorageVal: 'Apenas preferências visuais',
+    privSession: 'Sessão ativa',
+    clearLocalCache: 'Limpar cache local',
+    adminPointsLabel: 'PONTOS POR VITÓRIA',
+    adminDefaultGameLabel: 'MODALIDADE INICIAL',
+    adminNoticeLabel: 'AVISO FIXO PARA A LIGA'
+  },
+  en: {
+    heroLogin: 'YOUR NEXT WIN STARTS HERE.',
+    loginIntro: 'The group league. Sign in to follow matches, points and rankings.',
+    privateAccounts: 'Private area for the five authorized players. Public sign-up is not available.',
+    scoringNote: 'Each win is worth 3 points. Losses are worth 0. The week runs Monday to Sunday.',
+    leagueCenter: 'LEAGUE HUB',
+    logout: 'LOG OUT',
+    restricted: 'N SQUAD • PRIVATE ACCESS',
+    loginTitle: 'Sign in to Gamex Five',
+    email: 'EMAIL',
+    password: 'PASSWORD',
+    enterLeague: 'ENTER LEAGUE →',
+    playerIdentification: 'PLAYER IDENTIFICATION',
+    matchHistory: 'MATCH HISTORY',
+    previousWeeks: 'PREVIOUS WEEKS',
+    adminPanel: '★ ADMIN PANEL',
+    adminHint: 'Only Daniel can add, edit, or delete matches.',
+    addResult: '＋ ADD RESULT',
+    resetGame: '↻ RESET GAME',
+    resetWeekly: '🗓️ RESET WEEKLY',
+    resetMonthly: '📅 RESET MONTHLY',
+    settingsTitle: 'Customization',
+    settingsIntro: 'Tap the cards below to customize the look and feel. Changes are saved automatically on this device.',
+    theme: 'Appearance',
+    accentColor: 'Accent color',
+    font: 'Font style',
+    textSize: 'Text size',
+    lineSpacing: 'Line spacing',
+    visualSwitches: 'Reading & display',
+    compactMode: 'Compact mode',
+    compactDesc: 'Fit more matches and standings on screen',
+    boldText: 'Bold text',
+    boldDesc: 'Make typography heavier and sharper',
+    contrast: 'High contrast',
+    contrastDesc: 'Strengthen borders for bright light',
+    motion: 'Reduce animations',
+    motionDesc: 'Instant transitions without motion effects',
+    language: 'App language',
+    restoreDefaults: 'Restore defaults',
+    close: 'Done',
+    weekly: 'WEEKLY',
+    overall: 'OVERALL',
+    byGame: 'BY GAME',
+    weeklyTitle: 'WEEKLY RANKING',
+    overallTitle: 'OVERALL RANKING',
+    gameTitle: 'RANKING • ',
+    live: 'LIVE',
+    wins: 'wins',
+    losses: 'losses',
+    points: 'POINTS',
+    archive: 'ARCHIVE',
+    noMatches: 'No matches recorded for this period.',
+    editBtn: 'Edit',
+    deleteBtn: 'Delete',
+    cancel: 'Cancel',
+    save: 'Confirm',
+    confirmTitle: 'Confirm action',
+    confirmBtn: 'Confirm',
+    gameLabel: 'GAME',
+    winnerLabel: 'WINNER (+3 PTS)',
+    loserLabel: 'LOSER (0 PTS)',
+    addMatchTitle: 'Record match',
+    editMatchTitle: 'Edit match',
+    statPos: 'Rank',
+    statPts: 'Points',
+    statMatches: 'Matches'
+  },
+  es: {
+    heroLogin: 'TU PRÓXIMA VICTORIA EMPIEZA AQUÍ.',
+    loginIntro: 'La liga del grupo. Inicia sesión para seguir partidos, puntos y clasificaciones.',
+    privateAccounts: 'Área privada para los cinco jugadores autorizados. No hay registro público.',
+    scoringNote: 'Cada victoria vale 3 puntos. Las derrotas valen 0. La semana va de lunes a domingo.',
+    leagueCenter: 'CENTRO DE LA LIGA',
+    logout: 'SALIR',
+    restricted: 'N SQUAD • ACCESO PRIVADO',
+    loginTitle: 'Entrar en Gamex Five',
+    email: 'CORREO',
+    password: 'CONTRASEÑA',
+    enterLeague: 'ENTRAR EN LA LIGA →',
+    playerIdentification: 'IDENTIFICACIÓN DEL JUGADOR',
+    matchHistory: 'HISTORIAL DE PARTIDAS',
+    previousWeeks: 'SEMANAS ANTERIORES',
+    adminPanel: '★ PANEL DE ADMINISTRACIÓN',
+    adminHint: 'Solo Daniel puede registrar, corregir o eliminar partidas.',
+    addResult: '＋ REGISTRAR RESULTADO',
+    resetGame: '↻ REINICIAR MODALIDAD',
+    resetWeekly: '🗓️ REINICIAR SEMANAL',
+    resetMonthly: '📅 REINICIAR MENSUAL',
+    settingsTitle: 'Personalización',
+    settingsIntro: 'Toca las tarjetas de abajo para cambiar el aspecto. Todo se guarda automáticamente en este dispositivo.',
+    theme: 'Apariencia',
+    accentColor: 'Color de acento',
+    font: 'Estilo de fuente',
+    textSize: 'Tamaño del texto',
+    lineSpacing: 'Espaciado entre líneas',
+    visualSwitches: 'Lectura y pantalla',
+    compactMode: 'Modo compacto',
+    compactDesc: 'Muestra más partidas y posiciones en pantalla',
+    boldText: 'Texto en negrita',
+    boldDesc: 'Hace los textos más nítidos y marcados',
+    contrast: 'Contraste alto',
+    contrastDesc: 'Refuerza bordes bajo luz intensa',
+    motion: 'Reducir animaciones',
+    motionDesc: 'Transiciones inmediatas sin movimiento',
+    language: 'Idioma de la aplicación',
+    restoreDefaults: 'Restaurar originales',
+    close: 'Listo',
+    weekly: 'SEMANAL',
+    overall: 'GENERAL',
+    byGame: 'POR JUEGO',
+    weeklyTitle: 'CLASIFICACIÓN SEMANAL',
+    overallTitle: 'CLASIFICACIÓN GENERAL',
+    gameTitle: 'CLASIFICACIÓN • ',
+    live: 'EN VIVO',
+    wins: 'victorias',
+    losses: 'derrotas',
+    points: 'PUNTOS',
+    archive: 'ARCHIVO',
+    noMatches: 'No hay partidas registradas en este período.',
+    editBtn: 'Corregir',
+    deleteBtn: 'Eliminar',
+    cancel: 'Cancelar',
+    save: 'Confirmar',
+    confirmTitle: 'Confirmar acción',
+    confirmBtn: 'Confirmar',
+    gameLabel: 'MODALIDAD',
+    winnerLabel: 'GANADOR (+3 PTS)',
+    loserLabel: 'PERDEDOR (0 PTS)',
+    addMatchTitle: 'Registrar partida',
+    editMatchTitle: 'Corregir partida',
+    statPos: 'Posición',
+    statPts: 'Puntos',
+    statMatches: 'Partidas'
+  }
+};
+
+function getPrefs() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+    return sanitizePrefs(saved);
+  } catch {
+    return { ...DEFAULT_PREFS };
+  }
+}
+
+let prefs = getPrefs();
+
+function tr(key) {
+  return (translations[prefs.language] || translations.pt)[key] || translations.pt[key] || key;
+}
+
+function applyPreferences() {
+  const resolvedTheme =
+    prefs.theme === 'auto'
+      ? window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light'
+      : prefs.theme;
+
+  document.body.dataset.theme = resolvedTheme;
+  document.body.dataset.accent = prefs.accent;
+  document.body.dataset.font = prefs.font;
+  document.body.dataset.size = prefs.size;
+  document.body.dataset.bold = prefs.bold;
+  document.body.dataset.spacing = prefs.spacing;
+  document.body.dataset.compact = prefs.compact;
+  document.body.dataset.contrast = prefs.contrast;
+  document.body.dataset.motion = prefs.motion;
+  document.documentElement.lang = prefs.language === 'pt' ? 'pt-BR' : prefs.language;
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.content = resolvedTheme === 'dark' ? '#131615' : '#f2f4f3';
+
+  // Sync Pill & Swatch active states
+  document.querySelectorAll('[data-pref-group]').forEach(group => {
+    const key = group.dataset.prefGroup;
+    const activeVal = prefs[key];
+    group.querySelectorAll('[data-pref-val]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.prefVal === activeVal);
+    });
+  });
+
+  // Sync Switch rows
+  document.querySelectorAll('[data-toggle-pref]').forEach(row => {
+    const key = row.dataset.togglePref;
+    const onVal = row.dataset.on || 'true';
+    const isChecked = prefs[key] === onVal;
+    row.setAttribute('aria-checked', String(isChecked));
+  });
+
+  // Translate static i18n nodes
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (translations[prefs.language]?.[key]) {
+      el.textContent = tr(key);
+    }
+  });
+
+  // Translate option pills
+  const pillTranslations = {
+    pt: {
+      theme: ['☀️ Claro', '🌙 Escuro', '📱 Auto'],
+      accent: ['Verde', 'Azul', 'Roxo', 'Laranja'],
+      font: ['Padrão', 'Arredondada', 'Clássica', 'Simples'],
+      size: ['A- Pequeno', 'A Normal', 'A+ Grande', 'A++ Extra'],
+      spacing: ['Compacto', 'Normal', 'Amplo']
+    },
+    en: {
+      theme: ['☀️ Light', '🌙 Dark', '📱 Auto'],
+      accent: ['Green', 'Blue', 'Purple', 'Orange'],
+      font: ['Default', 'Rounded', 'Serif', 'Simple'],
+      size: ['A- Small', 'A Normal', 'A+ Large', 'A++ Extra'],
+      spacing: ['Compact', 'Normal', 'Wide']
+    },
+    es: {
+      theme: ['☀️ Claro', '🌙 Oscuro', '📱 Auto'],
+      accent: ['Verde', 'Azul', 'Morado', 'Naranja'],
+      font: ['Predeterminada', 'Redondeada', 'Clásica', 'Simple'],
+      size: ['A- Pequeño', 'A Normal', 'A+ Grande', 'A++ Extra'],
+      spacing: ['Compacto', 'Normal', 'Amplio']
+    }
+  }[prefs.language] || {};
+
+  Object.entries(pillTranslations).forEach(([groupName, labels]) => {
+    labels.forEach((lbl, idx) => {
+      const target = document.querySelector(`[data-opt-${groupName}="${idx}"]`);
+      if (target) target.textContent = lbl;
+    });
+  });
+
+  document.querySelectorAll('[data-game]').forEach((b, i) => {
+    if (prefs.language === 'en') b.textContent = ['🎮 PS2', '🏎️ ASPHALT', '🎱 POOL'][i];
+    else if (prefs.language === 'es') b.textContent = ['🎮 PS2', '🏎️ ASPHALT', '🔥 FREE FIRE'][i];
+    else b.textContent = ['🎮 PS2', '🏎️ ASPHALT', '🔥 FREE FIRE'][i];
+  });
+
+  document.querySelectorAll('[data-view]').forEach((b, i) => {
+    b.textContent = ['⚡ ' + tr('weekly'), '🏆 ' + tr('overall'), '🎮 ' + tr('byGame')][i];
+  });
+
+  const liveText = $('liveText');
+  if (liveText) liveText.textContent = tr('live');
+  const archiveLabel = $('archiveLabel');
+  if (archiveLabel) archiveLabel.textContent = tr('archive');
+  if ($('statRankLabel')) $('statRankLabel').textContent = tr('statPos');
+  if ($('statPointsLabel')) $('statPointsLabel').textContent = tr('statPts');
+  if ($('statMatchesLabel')) $('statMatchesLabel').textContent = tr('statMatches');
+
+  if (player) render();
+}
+
+function persistAndApply(nextPrefs, silent = false) {
+  prefs = sanitizePrefs(nextPrefs);
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(prefs));
+  } catch {}
+  applyPreferences();
+  if (!silent) {
+    showToast('Preferências salvas no aparelho.', 'success', 1700);
+  }
+}
+
+// Bind pill & swatch groups
+document.querySelectorAll('[data-pref-group]').forEach(group => {
+  const key = group.dataset.prefGroup;
+  group.querySelectorAll('[data-pref-val]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.prefVal;
+      persistAndApply({ ...prefs, [key]: val });
+    });
+  });
+});
+
+// Bind interactive toggle switches
+document.querySelectorAll('[data-toggle-pref]').forEach(row => {
+  const toggleHandler = () => {
+    const key = row.dataset.togglePref;
+    const onVal = row.dataset.on || 'true';
+    const offVal = row.dataset.off || 'false';
+    const nextVal = prefs[key] === onVal ? offVal : onVal;
+    persistAndApply({ ...prefs, [key]: nextVal });
+  };
+  row.addEventListener('click', toggleHandler);
+  row.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleHandler();
+    }
+  });
+});
+
+
+$('chatFabBtn')?.addEventListener('click', () => {
+  const dlg = $('chatDialog');
+  if (!dlg) return;
+  if (!dlg.open) dlg.showModal();
+  renderChatMessages();
+  setTimeout(() => $('chatInput')?.focus(), 40);
+});
+$('topCloseChat')?.addEventListener('click', () => {
+  closeEmojiKeyboard();
+  $('chatDialog')?.close();
+});
+
+$('settingsBtn').addEventListener('click', () => {
+  $('settingsDialog').showModal();
+});
+$('closeSettings').addEventListener('click', () => {
+  $('settingsDialog').close();
+});
+$('topCloseSettings').addEventListener('click', () => {
+  $('settingsDialog').close();
+});
+
+$('resetSettingsBtn').addEventListener('click', async () => {
+  const confirmed = await customConfirm({
+    title: 'Restaurar configurações',
+    message: 'Todas as opções de tema, cores, fontes e leitura voltarão ao padrão original da GAMEX FIVE. Deseja continuar?',
+    confirmText: 'Restaurar',
+    cancelText: tr('cancel'),
+    danger: true
+  });
+  if (!confirmed) return;
+
+  persistAndApply({ ...DEFAULT_PREFS }, true);
+  showToast('Configurações originais restauradas.', 'success');
+});
+
+if (window.matchMedia) {
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => {
+    if (prefs.theme === 'auto') applyPreferences();
+  });
+}
+
+/* Auth & Core League Logic */
+function message(id, text, kind = '') {
+  const el = $(id);
+  el.textContent = text;
+  el.classList.remove('hidden', 'error', 'success');
+  if (kind) el.classList.add(kind);
+}
+
+function hide(id) {
+  $(id).classList.add('hidden');
+}
+
+function setStatus(text, ok = false) {
+  $('statusText').textContent = text;
+  $('status').style.color = ok ? 'var(--accent)' : 'var(--muted)';
+}
+
+function showLogin(msg = '') {
+  $('loginView').classList.remove('hidden');
+  $('appView').classList.add('hidden');
+  $('chatFabBtn')?.classList.add('hidden');
+  if ($('chatDialog')?.open) $('chatDialog').close();
+  setStatus('DESCONECTADO');
+  if (msg) message('loginMessage', msg, 'error');
+}
+
+function showApp() {
+  $('loginView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  $('chatFabBtn')?.classList.remove('hidden');
+  $('hello').textContent = `Olá, ${getDisplayNameForPlayer(player.name)}${isAdmin ? ' • Administrador' : ''}`;
+  syncNicknameUI();
+  $('adminPanel').classList.toggle('hidden', !isAdmin);
+  if ($('privacyAccountInfo')) {
+    $('privacyAccountInfo').textContent = `${player.name}${isAdmin ? ' (Admin)' : ' (Jogador)'}`;
+  }
+  if (isAdmin) {
+    if ($('adminPointsInput')) $('adminPointsInput').value = String(leagueConfig.pointsPerWin);
+    if ($('adminDefaultGame')) { $('adminDefaultGame').value = leagueConfig.defaultGame; syncAppPicker($('adminDefaultGame')); }
+    if (!isNoticeValid(leagueConfig.notice, leagueConfig.noticeCreatedAt)) {
+      leagueConfig = { ...leagueConfig, notice: '', noticeCreatedAt: 0 };
+      saveLeagueConfig();
+    }
+    if ($('adminNoticeInput')) $('adminNoticeInput').value = leagueConfig.notice;
+    syncAdminSwitches();
+  }
+  render();
+  subscribeRealtime();
+  loadChatMessages().then(() => subscribeChatRealtime());
+}
+
+async function loadProfile(user) {
+  if (!user || !user.id) {
+    throw new Error('Sessão inválida.');
+  }
+  const { data, error } = await client
+    .from('players')
+    .select('id,name,is_admin,user_id')
+    .eq('user_id', user.id)
+    .single();
+  if (error || !data) {
+    throw new Error('Esta conta não está autorizada. Peça ao administrador para conferir o cadastro.');
+  }
+  if (data.user_id !== user.id || !PLAYERS.includes(data.name)) {
+    throw new Error('Acesso negado: somente as cinco contas da N Squad podem entrar.');
+  }
+  player = data;
+  isAdmin = data.name === 'Daniel' && data.is_admin === true;
+}
+
+async function loadMatches() {
+  const { data, error } = await client
+    .from('matches')
+    .select('id,game,winner_name,loser_name,recorded_by,created_at')
+    .order('created_at', { ascending: false })
+    .limit(1000);
+  if (error) throw error;
+  matches = Array.isArray(data) ? data : [];
+  render();
+}
+
+function startOfWeek(date) {
+  const d = new Date(date);
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return d;
+}
+
+function weekKey(date) {
+  const d = startOfWeek(new Date(date));
+  return (
+    d.getFullYear() +
+    '-' +
+    String(d.getMonth() + 1).padStart(2, '0') +
+    '-' +
+    String(d.getDate()).padStart(2, '0')
+  );
+}
+
+function weekLabel(date) {
+  const s = startOfWeek(date);
+  const e = new Date(s);
+  e.setDate(e.getDate() + 6);
+  return (
+    new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit' }).format(s) +
+    ' – ' +
+    new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(e)
+  );
+}
+
+function rankPlayers(list) {
+  return PLAYERS.map(name => {
+    const wins = list.filter(m => m.winner_name === name).length;
+    const losses = list.filter(m => m.loser_name === name).length;
+    return {
+      name,
+      wins,
+      losses,
+      points: wins * (leagueConfig.pointsPerWin * (leagueConfig.doublePoints ? 2 : 1))
+    };
+  }).sort(
+    (a, b) =>
+      b.points - a.points ||
+      b.wins - a.wins ||
+      a.losses - b.losses ||
+      a.name.localeCompare(b.name)
+  );
+}
+
+function gameIcon(game) {
+  if (game === 'PS2') return '🎮';
+  if (game === 'Asphalt Legends') return '🏎️';
+  if (game === 'Free Fire') return '🔥';
+  return '🏆';
+}
+
+function render() {
+  if (!player) return;
+
+  const thisWeek = weekKey(new Date());
+  const weekMatches = matches.filter(m => weekKey(m.created_at) === thisWeek);
+  const list =
+    viewMode === 'weekly'
+      ? weekMatches
+      : viewMode === 'overall'
+      ? matches
+      : matches.filter(m => m.game === activeGame);
+
+  const ranking = rankPlayers(list);
+  const maxPoints = Math.max(1, ...ranking.map(r => r.points));
+
+  // Update Hero Quick Stats for logged player
+  const myIndex = ranking.findIndex(r => r.name === player.name);
+  const myStats = myIndex >= 0 ? ranking[myIndex] : { points: 0, wins: 0, losses: 0 };
+  $('statRankValue').textContent = myIndex >= 0 ? `#${myIndex + 1}` : '#—';
+  $('statPointsValue').textContent = String(myStats.points);
+  $('statMatchesValue').textContent = String(myStats.wins + myStats.losses);
+
+  $('rankingTitle').textContent =
+    viewMode === 'weekly'
+      ? tr('weeklyTitle')
+      : viewMode === 'overall'
+      ? tr('overallTitle')
+      : tr('gameTitle') + activeGame.toUpperCase();
+
+  $('ranking').innerHTML = ranking
+    .map((p, i) => {
+      const pct = p.points > 0 ? Math.max(10, Math.round((p.points / maxPoints) * 100)) : 0;
+      const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1).padStart(2, '0');
+      const initial = escapeHtml(p.name.charAt(0).toUpperCase());
+      return `
+      <div class="rank" style="animation-delay:${i * 35}ms">
+        <span class="rankno">${medal}</span>
+        <span class="avatar-chip">${initial}</span>
+        <span class="rankname">
+          ${escapeHtml(getDisplayNameForPlayer(p.name))}${p.name === player.name ? ' <small style="display:inline">(você)</small>' : ''}
+          <small>${p.wins} ${tr('wins')} • ${p.losses} ${tr('losses')}</small>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </span>
+        <span class="points">${p.points}<small>${tr('points')}</small></span>
+      </div>`;
+    })
+    .join('');
+
+  // Squad announcement banner with silent 24h expiration
+  if ($('squadNoticeBanner') && $('squadNoticeText')) {
+    if (!isNoticeValid(leagueConfig.notice, leagueConfig.noticeCreatedAt)) {
+      if (leagueConfig.notice || leagueConfig.noticeCreatedAt) {
+        leagueConfig = { ...leagueConfig, notice: '', noticeCreatedAt: 0 };
+        saveLeagueConfig();
+      }
+    }
+    if (leagueConfig.notice) {
+      $('squadNoticeText').textContent = leagueConfig.notice;
+      $('squadNoticeBanner').classList.remove('hidden');
+    } else {
+      $('squadNoticeBanner').classList.add('hidden');
+    }
+  }
+
+  // Player filter bar + filtered history
+  if ($('playerFilterBar')) {
+    const chips = ['ALL', ...PLAYERS];
+    $('playerFilterBar').innerHTML = chips
+      .map(name => {
+        const label = name === 'ALL' ? 'Todos' : escapeHtml(name);
+        const activeCls = selectedPlayerFilter === name ? 'active' : '';
+        return `<button type="button" class="chip-btn ${activeCls}" data-player-filter="${name}">${label}</button>`;
+      })
+      .join('');
+    document.querySelectorAll('[data-player-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedPlayerFilter = btn.dataset.playerFilter;
+        render();
+      });
+    });
+  }
+
+  // Head-to-Head (H2H) comparison in current list
+  if ($('h2hPlayerA') && $('h2hPlayerB') && $('h2hResult')) {
+    const pA = $('h2hPlayerA').value || PLAYERS[0];
+    const pB = $('h2hPlayerB').value || PLAYERS[1];
+    if (pA === pB) {
+      $('h2hResult').innerHTML = `<span>Escolha dois jogadores diferentes para comparar.</span><span class="h2h-score">—</span>`;
+    } else {
+      const duelMatches = list.filter(
+        m => (m.winner_name === pA && m.loser_name === pB) || (m.winner_name === pB && m.loser_name === pA)
+      );
+      const winsA = duelMatches.filter(m => m.winner_name === pA).length;
+      const winsB = duelMatches.filter(m => m.winner_name === pB).length;
+      $('h2hResult').innerHTML = `
+        <span>${escapeHtml(pA)} <strong>${winsA}</strong> × <strong>${winsB}</strong> ${escapeHtml(pB)} (${duelMatches.length} ${duelMatches.length === 1 ? 'jogo' : 'jogos'})</span>
+        <span class="h2h-score">${winsA > winsB ? escapeHtml(pA) : winsB > winsA ? escapeHtml(pB) : 'Empate'}</span>
+      `;
+    }
+  }
+
+  const filteredHistory =
+    selectedPlayerFilter === 'ALL'
+      ? list
+      : list.filter(m => m.winner_name === selectedPlayerFilter || m.loser_name === selectedPlayerFilter);
+
+  $('matchCount').textContent = `${filteredHistory.length} ${filteredHistory.length === 1 ? 'partida' : 'partidas'}`;
+
+  const weeks = {};
+  matches.forEach(m => {
+    const key = weekKey(m.created_at);
+    if (key !== thisWeek) (weeks[key] ??= []).push(m);
+  });
+
+  const archive = Object.keys(weeks).sort((a, b) => b.localeCompare(a));
+  $('weeksSection').classList.toggle('hidden', archive.length === 0);
+  $('weekArchive').innerHTML = archive
+    .slice(0, 12)
+    .map(key => {
+      const top = rankPlayers(weeks[key])[0];
+      return `
+      <div class="week-card">
+        <b>🏆 ${weekLabel(new Date(key + 'T12:00:00'))}</b>
+        <div class="week-meta">Líder: ${escapeHtml(top.name)} • ${top.points} pontos • ${top.wins} vitórias • ${weeks[key].length} partidas</div>
+      </div>`;
+    })
+    .join('');
+
+  $('history').innerHTML = filteredHistory.length
+    ? list
+        .map(
+          (m, idx) => `
+        <article class="match" style="animation-delay:${Math.min(idx, 8) * 25}ms">
+          <div class="versus">
+            <div class="versus-side winner">
+              <span class="win-tag">+3</span>
+              <b>${escapeHtml(m.winner_name)}</b>
+            </div>
+            <span class="vs-pill">VS</span>
+            <div class="versus-side right">
+              <b>${escapeHtml(m.loser_name)}</b>
+            </div>
+          </div>
+          <div class="match-foot">
+            <span><span class="game-chip">${gameIcon(m.game)} ${escapeHtml(m.game)}</span>${formatDate(m.created_at)}</span>
+            ${
+              isAdmin
+                ? `<div class="match-actions">
+                    <button type="button" data-edit="${escapeHtml(m.id)}">${tr('editBtn')}</button>
+                    <button type="button" class="danger-btn" data-delete="${escapeHtml(m.id)}">${tr('deleteBtn')}</button>
+                  </div>`
+                : ''
+            }
+          </div>
+        </article>`
+        )
+        .join('')
+    : '<div class="notice">' + tr('noMatches') + '</div>';
+
+  document.querySelectorAll('[data-edit]').forEach(b => {
+    b.addEventListener('click', () => openMatch(b.dataset.edit));
+  });
+
+  document.querySelectorAll('[data-delete]').forEach(b => {
+    b.addEventListener('click', () => deleteSingleMatch(b.dataset.delete));
+  });
+
+  document.querySelectorAll('[data-game]').forEach(b => {
+    b.classList.toggle('active', b.dataset.game === activeGame);
+  });
+  document.querySelectorAll('[data-view]').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === viewMode);
+  });
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+function formatDate(s) {
+  try {
+    return new Intl.DateTimeFormat(
+      prefs.language === 'en' ? 'en-US' : prefs.language === 'es' ? 'es-ES' : 'pt-BR',
+      { dateStyle: 'short', timeStyle: 'short' }
+    ).format(new Date(s));
+  } catch {
+    return s || '';
+  }
+}
+
+function subscribeRealtime() {
+  if (channel) client.removeChannel(channel);
+  channel = client
+    .channel('gamex-five-matches')
+    .on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'matches' },
+      async () => {
+        try {
+          await loadMatches();
+          setStatus('AO VIVO', true);
+        } catch {
+          setStatus('FALHA AO ATUALIZAR');
+        }
+      }
+    )
+    .subscribe(s => {
+      if (s === 'SUBSCRIBED') setStatus('AO VIVO', true);
+      else if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT') setStatus('RECONECTANDO');
+    });
+}
+
+async function enterSession(session) {
+  try {
+    currentUser = session.user;
+    await loadProfile(currentUser);
+    await loadMatches();
+    showApp();
+  } catch (e) {
+    await client.auth.signOut();
+    player = null;
+    showLogin(e.message);
+  }
+}
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('loginBtn');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = 'CONECTANDO...';
+  hide('loginMessage');
+
+  const emailVal = $('email').value.trim().toLowerCase();
+  const passwordVal = $('password').value;
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+    message('loginMessage', 'Informe um endereço de e-mail válido.', 'error');
+    btn.disabled = false;
+    btn.textContent = tr('enterLeague');
+    return;
+  }
+  if (!passwordVal || passwordVal.length < 6) {
+    message('loginMessage', 'A senha deve ter pelo menos 6 caracteres.', 'error');
+    btn.disabled = false;
+    btn.textContent = tr('enterLeague');
+    return;
+  }
+
+  try {
+    const { data, error } = await client.auth.signInWithPassword({
+      email: emailVal,
+      password: passwordVal
+    });
+    if (error) throw error;
+    const rememberChecked = Boolean($('rememberLogin')?.checked);
+    persistSavedLogin(emailVal, passwordVal, rememberChecked);
+    if (!rememberChecked) $('password').value = '';
+    await enterSession(data.session);
+  } catch (err) {
+    message('loginMessage', 'Não foi possível entrar: ' + err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = tr('enterLeague');
+  }
+});
+
+$('logoutBtn').addEventListener('click', async () => {
+  const confirmed = await customConfirm({
+    title: 'Sair da conta',
+    message: 'Deseja encerrar sua sessão na GAMEX FIVE neste aparelho?',
+    confirmText: 'Sair',
+    cancelText: tr('cancel')
+  });
+  if (!confirmed) return;
+
+  if (channel) {
+    await client.removeChannel(channel);
+    channel = null;
+  }
+  if (chatChannel) {
+    await client.removeChannel(chatChannel);
+    chatChannel = null;
+  }
+  await client.auth.signOut();
+  currentUser = null;
+  player = null;
+  isAdmin = false;
+  matches = [];
+  showLogin();
+  showToast('Sessão encerrada.', 'default');
+});
+
+document.querySelectorAll('[data-game]').forEach(b => {
+  b.addEventListener('click', () => {
+    activeGame = b.dataset.game;
+    viewMode = 'game';
+    render();
+  });
+});
+
+document.querySelectorAll('[data-view]').forEach(b => {
+  b.addEventListener('click', () => {
+    viewMode = b.dataset.view;
+    render();
+  });
+});
+
+
+const appPickerInstances = new Map();
+
+function syncAppPicker(selectEl) {
+  if (!selectEl) return;
+  const inst = appPickerInstances.get(selectEl.id);
+  if (!inst) return;
+  const currentVal = selectEl.value;
+  const selectedOpt = Array.from(selectEl.options).find(o => o.value === currentVal) || selectEl.options[0];
+  inst.labelEl.textContent = selectedOpt ? selectedOpt.textContent : '';
+  inst.menuEl.innerHTML = '';
+  Array.from(selectEl.options).forEach(opt => {
+    const isSel = opt.value === currentVal;
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'app-picker-option' + (isSel ? ' selected' : '');
+    item.innerHTML = `<span>${escapeHtml(opt.textContent)}</span><span class="app-picker-check">${isSel ? '✓' : ''}</span>`;
+    item.addEventListener('click', e => {
+      e.stopPropagation();
+      selectEl.value = opt.value;
+      selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+      syncAppPicker(selectEl);
+      closeAllAppPickers();
+    });
+    inst.menuEl.appendChild(item);
+  });
+}
+
+function closeAllAppPickers(exceptId = null) {
+  appPickerInstances.forEach((inst, id) => {
+    if (id !== exceptId) {
+      inst.rootEl.classList.remove('open');
+      inst.triggerEl.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+function enhanceSelectWithAppPicker(selectId) {
+  const selectEl = $(selectId);
+  if (!selectEl || appPickerInstances.has(selectId)) return;
+
+  const wrapper = document.createElement('div');
+  wrapper.className = 'app-picker';
+
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'app-picker-trigger';
+  trigger.setAttribute('aria-expanded', 'false');
+
+  const labelEl = document.createElement('span');
+  const chevEl = document.createElement('span');
+  chevEl.className = 'app-picker-chevron';
+  chevEl.textContent = '▾';
+  trigger.append(labelEl, chevEl);
+
+  const menuEl = document.createElement('div');
+  menuEl.className = 'app-picker-menu';
+  menuEl.setAttribute('role', 'listbox');
+
+  selectEl.classList.add('native-select-hidden');
+  selectEl.tabIndex = -1;
+  selectEl.parentNode.insertBefore(wrapper, selectEl);
+  wrapper.append(selectEl, trigger, menuEl);
+
+  trigger.addEventListener('click', e => {
+    e.stopPropagation();
+    const willOpen = !wrapper.classList.contains('open');
+    closeAllAppPickers(selectId);
+    wrapper.classList.toggle('open', willOpen);
+    trigger.setAttribute('aria-expanded', String(willOpen));
+  });
+
+  selectEl.addEventListener('change', () => syncAppPicker(selectEl));
+
+  appPickerInstances.set(selectId, { rootEl: wrapper, triggerEl: trigger, labelEl, menuEl });
+  syncAppPicker(selectEl);
+}
+
+document.addEventListener('click', () => closeAllAppPickers());
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeAllAppPickers();
+});
+
+function fillPlayers() {
+  for (const id of ['winner', 'loser']) {
+    $(id).innerHTML = PLAYERS.map(p => `<option value="${p}">${p}</option>`).join('');
+    if (appPickerInstances.has(id)) syncAppPicker($(id));
+  }
+}
+
+function openMatch(id = null) {
+  if (!isAdmin) return;
+  editingId = id;
+  const m = id ? matches.find(x => String(x.id) === String(id)) : null;
+  $('dialogTitle').textContent = m ? tr('editMatchTitle') : tr('addMatchTitle');
+  $('game').value = m?.game || activeGame;
+  $('winner').value = m?.winner_name || PLAYERS[0];
+  $('loser').value = m?.loser_name || PLAYERS[1];
+  syncAppPicker($('game'));
+  syncAppPicker($('winner'));
+  syncAppPicker($('loser'));
+  hide('dialogMessage');
+  $('matchDialog').showModal();
+}
+
+$('addMatch').addEventListener('click', () => openMatch());
+
+/* Delete individual match with custom confirmation */
+async function deleteSingleMatch(id) {
+  if (!isAdmin || !currentUser) return;
+  const m = matches.find(x => String(x.id) === String(id));
+  if (!m) return;
+
+  const confirmed = await customConfirm({
+    title: 'Excluir partida',
+    message: `Deseja excluir permanentemente a partida ${m.winner_name} vs ${m.loser_name} (${m.game})? Os pontos e rankings serão recalculados imediatamente.`,
+    confirmText: 'Excluir partida',
+    cancelText: tr('cancel'),
+    danger: true
+  });
+  if (!confirmed) return;
+
+  try {
+    const { error } = await client.from('matches').delete().eq('id', m.id);
+    if (error) throw error;
+    await loadMatches();
+    setStatus('AO VIVO', true);
+    showToast('Partida excluída e rankings atualizados.', 'success');
+  } catch (err) {
+    showToast('Não foi possível excluir: ' + err.message, 'error', 4200);
+  }
+}
+
+function monthKey(date) {
+  const d = new Date(date);
+  return (
+    d.getFullYear() +
+    '-' +
+    String(d.getMonth() + 1).padStart(2, '0')
+  );
+}
+
+function monthRangeIso(date = new Date()) {
+  const d = new Date(date);
+  const start = new Date(d.getFullYear(), d.getMonth(), 1, 0, 0, 0, 0);
+  const nextMonth = new Date(d.getFullYear(), d.getMonth() + 1, 1, 0, 0, 0, 0);
+  return { startIso: start.toISOString(), endIso: nextMonth.toISOString() };
+}
+
+function weekRangeIso(date = new Date()) {
+  const start = startOfWeek(date);
+  const end = new Date(start);
+  end.setDate(end.getDate() + 7);
+  return { startIso: start.toISOString(), endIso: end.toISOString() };
+}
+
+/* Reset game scoreboard with custom confirmation (No browser confirm/alert) */
+$('resetScore').addEventListener('click', async () => {
+  if (!isAdmin || !currentUser) return;
+  const game = activeGame;
+  if (!GAMES.includes(game)) return;
+  const btn = $('resetScore');
+  if (btn.disabled) return;
+
+  const confirmed = await customConfirm({
+    title: `Zerar placar • ${game}`,
+    message: `Atenção: isso apagará todas as partidas registradas na modalidade ${game} e recalculará os rankings. Esta operação não pode ser desfeita.`,
+    confirmText: 'Zerar modalidade',
+    cancelText: tr('cancel'),
+    danger: true
+  });
+  if (!confirmed) return;
+
+  btn.disabled = true;
+  try {
+    const { error } = await client.from('matches').delete().eq('game', game);
+    if (error) throw error;
+    await loadMatches();
+    setStatus('PLACAR ZERADO', true);
+    showToast(`Placar de ${game} zerado com sucesso.`, 'success');
+  } catch (err) {
+    showToast('Não foi possível zerar: ' + err.message, 'error', 4200);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* Separate option: Reset weekly ranking only */
+$('resetWeekly').addEventListener('click', async () => {
+  if (!isAdmin || !currentUser) return;
+  const btn = $('resetWeekly');
+  if (btn.disabled) return;
+
+  const currentWk = weekKey(new Date());
+  const wkMatchesCount = matches.filter(m => weekKey(m.created_at) === currentWk).length;
+
+  const confirmed = await customConfirm({
+    title: 'Zerar ranking semanal',
+    message: `Isso apagará apenas as ${wkMatchesCount} partida(s) da semana atual (${weekLabel(new Date())}), mantendo os demais períodos e o ranking mensal intactos. Deseja continuar?`,
+    confirmText: 'Zerar semanal',
+    cancelText: tr('cancel'),
+    danger: true
+  });
+  if (!confirmed) return;
+
+  btn.disabled = true;
+  try {
+    const { startIso, endIso } = weekRangeIso(new Date());
+    const { error } = await client
+      .from('matches')
+      .delete()
+      .gte('created_at', startIso)
+      .lt('created_at', endIso);
+    if (error) throw error;
+    await loadMatches();
+    setStatus('SEMANAL ZERADO', true);
+    showToast('Ranking semanal zerado com sucesso.', 'success');
+  } catch (err) {
+    showToast('Não foi possível zerar o semanal: ' + err.message, 'error', 4200);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* Separate option: Reset monthly ranking only */
+$('resetMonthly').addEventListener('click', async () => {
+  if (!isAdmin || !currentUser) return;
+  const btn = $('resetMonthly');
+  if (btn.disabled) return;
+
+  const currentMo = monthKey(new Date());
+  const moMatchesCount = matches.filter(m => monthKey(m.created_at) === currentMo).length;
+  const moLabel = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' }).format(new Date());
+
+  const confirmed = await customConfirm({
+    title: 'Zerar ranking mensal',
+    message: `Isso apagará apenas as ${moMatchesCount} partida(s) do mês atual (${moLabel}), zerando o ranking mensal sem apagar o restante do histórico. Deseja continuar?`,
+    confirmText: 'Zerar mensal',
+    cancelText: tr('cancel'),
+    danger: true
+  });
+  if (!confirmed) return;
+
+  btn.disabled = true;
+  try {
+    const { startIso, endIso } = monthRangeIso(new Date());
+    const { error } = await client
+      .from('matches')
+      .delete()
+      .gte('created_at', startIso)
+      .lt('created_at', endIso);
+    if (error) throw error;
+    await loadMatches();
+    setStatus('MENSAL ZERADO', true);
+    showToast('Ranking mensal zerado com sucesso.', 'success');
+  } catch (err) {
+    showToast('Não foi possível zerar o mensal: ' + err.message, 'error', 4200);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('cancelDialog').addEventListener('click', () => {
+  $('matchDialog').close();
+});
+$('topCloseMatch').addEventListener('click', () => {
+  $('matchDialog').close();
+});
+
+/* Add or Edit Match with custom confirmation on edit & anti-duplicate protection */
+$('matchForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!isAdmin || isSubmittingMatch) return;
+  if (!editingId && leagueConfig.lockEntries) {
+    message('dialogMessage', 'Novos lançamentos estão travados no Painel do Administrador.', 'error');
+    return;
+  }
+
+  if (!currentUser || !currentUser.id || !isAdmin) {
+    message('dialogMessage', 'Ação permitida apenas para o administrador autenticado.', 'error');
+    return;
+  }
+
+  const game = $('game').value;
+  const winner_name = $('winner').value;
+  const loser_name = $('loser').value;
+
+  if (!GAMES.includes(game) || !PLAYERS.includes(winner_name) || !PLAYERS.includes(loser_name)) {
+    message('dialogMessage', 'Modalidade ou jogador inválido selecionado.', 'error');
+    return;
+  }
+
+  if (winner_name === loser_name) {
+    message('dialogMessage', 'Vencedor e perdedor devem ser jogadores diferentes.', 'error');
+    return;
+  }
+
+  // Anti-duplicate guard against accidental double-clicks within 6 seconds
+  const signature = `${editingId || 'new'}|${game}|${winner_name}|${loser_name}`;
+  const now = Date.now();
+  if (!editingId && signature === lastSubmissionSignature && now - lastSubmissionTime < 6000) {
+    message('dialogMessage', 'Este resultado acabou de ser enviado. Aguarde alguns segundos antes de repetir.', 'error');
+    return;
+  }
+
+  if (editingId) {
+    const confirmed = await customConfirm({
+      title: 'Corrigir partida',
+      message: `Confirmar alteração desta partida para ${winner_name} (vencedor) contra ${loser_name} na modalidade ${game}?`,
+      confirmText: 'Salvar correção',
+      cancelText: tr('cancel'),
+      danger: false
+    });
+    if (!confirmed) return;
+  }
+
+  const btn = $('saveMatch');
+  isSubmittingMatch = true;
+  btn.disabled = true;
+
+  try {
+    let result;
+    if (editingId) {
+      result = await client
+        .from('matches')
+        .update({ game, winner_name, loser_name })
+        .eq('id', editingId);
+    } else {
+      result = await client
+        .from('matches')
+        .insert({ game, winner_name, loser_name, recorded_by: currentUser.id });
+    }
+
+    if (result.error) throw result.error;
+
+    lastSubmissionSignature = signature;
+    lastSubmissionTime = Date.now();
+
+    const wasEditing = Boolean(editingId);
+    editingId = null;
+    $('matchDialog').close();
+    await loadMatches();
+    setStatus('AO VIVO', true);
+    showToast(
+      wasEditing ? 'Partida corrigida com sucesso.' : 'Resultado registrado com sucesso.',
+      'success'
+    );
+  } catch (err) {
+    message('dialogMessage', 'Erro ao salvar: ' + err.message, 'error');
+  } finally {
+    isSubmittingMatch = false;
+    btn.disabled = false;
+  }
+});
+
+function fillH2HSelectors() {
+  if (!$('h2hPlayerA') || !$('h2hPlayerB')) return;
+  const opts = PLAYERS.map(p => `<option value="${p}">${p}</option>`).join('');
+  $('h2hPlayerA').innerHTML = opts;
+  $('h2hPlayerB').innerHTML = opts;
+  if (appPickerInstances.has('h2hPlayerA')) syncAppPicker($('h2hPlayerA'));
+  if (appPickerInstances.has('h2hPlayerB')) syncAppPicker($('h2hPlayerB'));
+  $('h2hPlayerA').value = PLAYERS[0];
+  $('h2hPlayerB').value = PLAYERS[1];
+  $('h2hPlayerA').addEventListener('change', () => render());
+  $('h2hPlayerB').addEventListener('change', () => render());
+}
+
+$('savePointsBtn')?.addEventListener('click', () => {
+  if (!isAdmin) return;
+  const val = Number($('adminPointsInput')?.value);
+  if (!Number.isInteger(val) || val < 1 || val > 50) {
+    showToast('Informe um valor inteiro entre 1 e 50 pontos.', 'error');
+    return;
+  }
+  leagueConfig = { ...leagueConfig, pointsPerWin: val };
+  localStorage.setItem(LEAGUE_CONFIG_KEY, JSON.stringify(leagueConfig));
+  render();
+  showToast(`Pontuação por vitória atualizada para ${val} pts.`, 'success');
+});
+
+$('adminDefaultGame')?.addEventListener('change', e => {
+  if (!isAdmin) return;
+  const nextGame = GAMES.includes(e.target.value) ? e.target.value : 'PS2';
+  leagueConfig = { ...leagueConfig, defaultGame: nextGame };
+  localStorage.setItem(LEAGUE_CONFIG_KEY, JSON.stringify(leagueConfig));
+  showToast(`Modalidade inicial definida para ${nextGame}.`, 'success', 2000);
+});
+
+function syncAdminSwitches() {
+  if ($('toggleDoublePtsBtn')) {
+    $('toggleDoublePtsBtn').textContent = leagueConfig.doublePoints ? '2x Ativo' : 'Off';
+    $('toggleDoublePtsBtn').classList.toggle('primary', leagueConfig.doublePoints);
+  }
+  if ($('toggleLockEntryBtn')) {
+    $('toggleLockEntryBtn').textContent = leagueConfig.lockEntries ? 'Travado' : 'Livre';
+    $('toggleLockEntryBtn').classList.toggle('danger-btn', leagueConfig.lockEntries);
+  }
+}
+
+$('toggleDoublePtsBtn')?.addEventListener('click', () => {
+  if (!isAdmin) return;
+  leagueConfig = { ...leagueConfig, doublePoints: !leagueConfig.doublePoints };
+  saveLeagueConfig();
+  syncAdminSwitches();
+  render();
+  showToast(leagueConfig.doublePoints ? 'Pontos em dobro (2x) ativado.' : 'Pontuação normal restaurada.', 'success');
+});
+
+$('toggleLockEntryBtn')?.addEventListener('click', () => {
+  if (!isAdmin) return;
+  leagueConfig = { ...leagueConfig, lockEntries: !leagueConfig.lockEntries };
+  saveLeagueConfig();
+  syncAdminSwitches();
+  showToast(leagueConfig.lockEntries ? 'Novos lançamentos travados.' : 'Novos lançamentos liberados.', 'success');
+});
+
+$('saveNoticeBtn')?.addEventListener('click', () => {
+  if (!isAdmin) return;
+  const text = ($('adminNoticeInput')?.value || '').trim().slice(0, 140);
+  leagueConfig = {
+    ...leagueConfig,
+    notice: text,
+    noticeCreatedAt: text ? Date.now() : 0
+  };
+  saveLeagueConfig();
+  render();
+  showToast(text ? 'Comunicado publicado (expira em 24h).' : 'Comunicado removido.', 'success');
+});
+
+$('clearNoticeBtn')?.addEventListener('click', () => {
+  if (!isAdmin) return;
+  if ($('adminNoticeInput')) $('adminNoticeInput').value = '';
+  leagueConfig = { ...leagueConfig, notice: '', noticeCreatedAt: 0 };
+  saveLeagueConfig();
+  render();
+  showToast('Comunicado limpo.', 'success', 2000);
+});
+
+$('clearCacheBtn')?.addEventListener('click', async () => {
+  const confirmed = await customConfirm({
+    title: 'Limpar cache local',
+    message: 'Isso limpará apenas o cache do navegador e preferências locais deste aparelho. Sua conta e partidas no servidor continuam intactas.',
+    confirmText: 'Limpar cache',
+    cancelText: tr('cancel'),
+    danger: true
+  });
+  if (!confirmed) return;
+  try {
+    localStorage.removeItem(SETTINGS_KEY);
+    localStorage.removeItem(LEAGUE_CONFIG_KEY);
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+    prefs = { ...DEFAULT_PREFS };
+    leagueConfig = loadLeagueConfig();
+    applyPreferences();
+    showToast('Cache local limpo com sucesso.', 'success');
+  } catch {
+    showToast('Não foi possível limpar o cache local.', 'error');
+  }
+});
+
+fillPlayers();
+fillH2HSelectors();
+['h2hPlayerA', 'h2hPlayerB', 'adminDefaultGame', 'game', 'winner', 'loser'].forEach(enhanceSelectWithAppPicker);
+loadCustomNickname();
+loadChatReactionsMap();
+loadChatPrefs();
+loadReportedChatIds();
+hydrateSavedLogin();
+applyPreferences();
+
+client.auth.getSession().then(({ data, error }) => {
+  if (error || !data.session) {
+    showLogin();
+    return;
+  }
+  enterSession(data.session);
+});
+
+client.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_OUT') showLogin();
+  else if (event === 'TOKEN_REFRESHED' && session) currentUser = session.user;
+});
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
