@@ -29,3 +29,10 @@ Pacote completo e atualizado do aplicativo da liga privada N Squad.
 - **Zerar modalidade**: apaga as partidas da modalidade ativa selecionada.
 - **Zerar semanal**: apaga apenas as partidas da semana atual (segunda a domingo), com confirmação dedicada.
 - **Zerar mensal**: apaga apenas as partidas do mês atual, com confirmação dedicada.
+
+
+## Blindagem Extra Aplicada (Camada Máxima no App)
+- Força redirecionamento HTTPS em origens públicas não seguras e adiciona `worker-src 'self'`, `manifest-src 'self'` e `upgrade-insecure-requests` na CSP.
+- Protege contra `prototype pollution` em leituras JSON (`safeJsonParse`), limpa caracteres de controle/HTML em entradas (`sanitizePlainText`) e valida a integridade dos registros de partidas (`isValidMatchRecord`).
+- Bloqueia automaticamente a sessão após 25 minutos de inatividade no aplicativo.
+- Nota importante sobre o aviso do **Google Play Protect** na instalação de APK/AAB fora da Google Play: o aviso aparece porque o pacote não foi publicado/assinado via canal oficial da Play Store ou ainda não tem reputação de instalação na rede do Google. Assinar o `.aab`/`.apk` com uma keystore privada estável no GitHub Actions e usar o mesmo certificado em todas as atualizações ajuda o Android a reconhecer o pacote como consistente.
