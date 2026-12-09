@@ -1,0 +1,12 @@
+ARENA DOS 5 — N SQUAD
+Versão com PS2, Asphalt Legends, Sinuca e opção administrativa de zerar placar.
+
+A opção ZERAR PLACAR DESTA MODALIDADE aparece somente para Daniel (administrador).
+Ela apaga todas as partidas e o histórico da modalidade atualmente selecionada. A ação pede confirmação e não pode ser desfeita.
+
+IMPORTANTE — SUPABASE:
+Para a função de zerar funcionar, a tabela public.matches precisa permitir DELETE para o administrador via RLS. Não desative RLS e não conceda DELETE a todos os usuários autenticados.
+A política deve restringir DELETE ao administrador usando a função/critério administrativo já adotado no projeto. Se o botão retornar erro de permissão, será necessário conferir as políticas atuais antes de criar/ajustar a política correta.
+
+Hospedagem:
+Publique o conteúdo deste ZIP no Netlify. Para atualizar um site já publicado, faça deploy da nova pasta/ZIP no mesmo projeto Netlify.
