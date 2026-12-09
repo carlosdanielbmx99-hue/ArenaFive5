@@ -1,0 +1,16 @@
+
+{
+  "name": "arena-dos-5",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "echo Preparando ARENA DOS 5"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.1",
+    "@capacitor/android": "^6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.1"
+  }
+}
