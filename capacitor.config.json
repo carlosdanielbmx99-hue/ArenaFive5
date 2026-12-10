@@ -4,14 +4,22 @@
   "webDir": "www",
   "server": {
     "androidScheme": "https",
+    "iosScheme": "capacitor",
     "cleartext": false,
     "allowNavigation": [
       "dlpqprkwylldcemzqfqa.supabase.co"
     ]
   },
   "android": {
+    "minWebViewVersion": 120,
     "allowMixedContent": false,
     "captureInput": true,
     "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "allowsLinkPreview": false,
+    "scrollEnabled": true,
+    "preferredContentMode": "mobile"
   }
 }

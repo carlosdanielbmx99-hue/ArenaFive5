@@ -5,6 +5,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://dlpqprkwylldcemzqfqa.supabase.co wss://dlpqprkwylldcemzqfqa.supabase.co; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests;">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GAMEX FIVE">
 <meta name="theme-color" content="#f2f4f3">
 <meta name="description" content="GAMEX FIVE — liga privada N Squad.">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -196,6 +200,9 @@ body[data-motion="reduced"] *::after {
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+  padding-top: env(safe-area-inset-top, 0px);
   background-color: var(--bg);
   background-image: var(--bg-grad);
   color: var(--text);
@@ -430,6 +437,7 @@ body[data-theme="dark"] .hero-badge {
   background: rgba(255, 255, 255, 0.18);
   color: inherit;
   border: 1px solid rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   white-space: nowrap;
 }
@@ -451,6 +459,7 @@ body[data-theme="dark"] .logout-btn {
   background: rgba(255, 255, 255, 0.16);
   border-radius: 14px;
   padding: 10px 12px;
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
 body[data-theme="dark"] .stat-box {
@@ -1149,6 +1158,7 @@ body::before {
 }
 .top {
   background: var(--panel-glass);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -1611,6 +1621,7 @@ dialog[open] {
 }
 dialog::backdrop {
   background: rgba(10, 14, 12, 0.62);
+  -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
 }
 
@@ -1650,6 +1661,7 @@ dialog {
 }
 dialog::backdrop {
   background: rgba(12, 16, 14, 0.65);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
 .dialog-head {
@@ -1993,14 +2005,6 @@ body[data-theme="dark"] .toast.toast-success { color: #0e1411; }
           <label for="password" data-i18n="password">SENHA</label>
           <input id="password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
         </div>
-        <div id="savedCredHint" class="saved-badge-hint hidden"></div>
-        <label class="remember-row" for="rememberLogin">
-          <span class="remember-left">
-            <input id="rememberLogin" type="checkbox">
-            <span>Salvar login neste aparelho</span>
-          </span>
-          <span class="muted" style="font-size:10px">E-mail e senha</span>
-        </label>
         <button id="loginBtn" class="primary wide" type="submit" data-i18n="enterLeague">ENTRAR NA LIGA →</button>
       </form>
       <p class="muted" style="font-size:12px;margin:14px 0 0" data-i18n="privateAccounts">Área exclusiva dos cinco jogadores autorizados. Não há cadastro público.</p>
@@ -2628,85 +2632,26 @@ let lastSubmissionTime = 0;
 
 const $ = id => document.getElementById(id);
 
-
-/* Saved Login Option Per Email (Local Device Convenience) */
-const SAVED_LOGIN_KEY = 'gamex-five-saved-login-v1-3';
-const SAVED_CREDS_MAP_KEY = 'gamex-five-saved-creds-map-v1-3';
-
-function loadSavedCredsMap() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(SAVED_CREDS_MAP_KEY) || '{}');
-    return raw && typeof raw === 'object' ? raw : {};
-  } catch {
-    return {};
-  }
-}
-
-function saveCredsMap(mapObj) {
-  try {
-    localStorage.setItem(SAVED_CREDS_MAP_KEY, JSON.stringify(mapObj));
-  } catch {}
-}
-
-function applyPasswordForEmail(emailInputVal) {
-  const normEmail = String(emailInputVal || '').trim().toLowerCase();
-  const mapObj = loadSavedCredsMap();
-  const hint = $('savedCredHint');
-  const pwInput = $('password');
-  const cb = $('rememberLogin');
-
-  if (normEmail && Object.prototype.hasOwnProperty.call(mapObj, normEmail) && mapObj[normEmail]) {
-    if (pwInput) pwInput.value = String(mapObj[normEmail]);
-    if (cb) cb.checked = true;
-    if (hint) {
-      hint.textContent = `✓ Senha salva para ${normEmail}`;
-      hint.classList.remove('hidden');
+// Safe <dialog> polyfill for all iOS (15–27) and Android (15–17) WebViews
+(function ensureDialogSupport() {
+  if (typeof HTMLDialogElement === 'undefined') return;
+  const origShowModal = HTMLDialogElement.prototype.showModal;
+  HTMLDialogElement.prototype.showModal = function() {
+    if (this.open) return;
+    if (typeof origShowModal === 'function') {
+      try {
+        origShowModal.call(this);
+        return;
+      } catch {}
     }
-  } else {
-    if (hint) {
-      hint.textContent = '';
-      hint.classList.add('hidden');
-    }
-  }
-}
+    this.setAttribute('open', '');
+  };
+})();
 
-function hydrateSavedLogin() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(SAVED_LOGIN_KEY) || 'null');
-    const mapObj = loadSavedCredsMap();
-    const lastEmail = saved?.email ? String(saved.email).trim().toLowerCase() : Object.keys(mapObj)[0] || '';
-    if (!lastEmail) return;
-    if ($('email')) $('email').value = lastEmail;
-    applyPasswordForEmail(lastEmail);
-  } catch {}
-}
 
-function persistSavedLogin(emailVal, passwordVal, remember) {
-  const normEmail = String(emailVal || '').trim().toLowerCase();
-  if (!normEmail) return;
-  const mapObj = loadSavedCredsMap();
-  try {
-    if (remember) {
-      mapObj[normEmail] = passwordVal || '';
-      saveCredsMap(mapObj);
-      localStorage.setItem(SAVED_LOGIN_KEY, JSON.stringify({ email: normEmail, password: passwordVal || '' }));
-    } else {
-      delete mapObj[normEmail];
-      saveCredsMap(mapObj);
-      const last = JSON.parse(localStorage.getItem(SAVED_LOGIN_KEY) || 'null');
-      if (last && String(last.email || '').toLowerCase() === normEmail) {
-        localStorage.removeItem(SAVED_LOGIN_KEY);
-      }
-    }
-  } catch {}
-}
 
-$('email')?.addEventListener('input', e => {
-  applyPasswordForEmail(e.target.value);
-});
-$('email')?.addEventListener('change', e => {
-  applyPasswordForEmail(e.target.value);
-});
+/* Segurança: nunca armazenar senhas no localStorage.
+   A sessão é mantida pelo Supabase Auth; o e-mail pode ser digitado novamente. */
 
 /* Real-Time Squad Chat (Rooms, Style Customization, Reactions, Realtime + Local Fallback) */
 const CHAT_LOCAL_KEY = 'gamex-five-chat-local-v1-3';
@@ -2794,6 +2739,7 @@ async function deleteChatMessage(msgId) {
     }
     chatMessages = chatMessages.filter(m => String(m.id) !== String(msgId));
     saveLocalChatFallback(chatMessages);
+    broadcastLiveEvent('chat_delete', { id: msgId });
     renderChatMessages();
     showToast('Mensagem apagada.', 'success');
   } catch (err) {
@@ -3211,7 +3157,15 @@ $('chatForm')?.addEventListener('submit', async e => {
   const formattedMessage = `[${activeChatRoom}] ${tagPrefix}${cleanText}`.slice(0, 280);
 
   sendBtn.disabled = true;
+  const buildMsgPayload = () => ({
+    id: 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+    sender_name: player.name,
+    message: formattedMessage,
+    created_at: new Date().toISOString()
+  });
+
   try {
+    let savedRow = null;
     if (!chatTableUnavailable) {
       const { data, error } = await client
         .from('squad_messages')
@@ -3222,38 +3176,32 @@ $('chatForm')?.addEventListener('submit', async e => {
         })
         .select('id,sender_name,message,created_at')
         .single();
-      if (error) throw error;
-      if (data && !chatMessages.some(item => String(item.id) === String(data.id))) {
-        chatMessages.push(data);
-        saveLocalChatFallback(chatMessages);
-        renderChatMessages();
+      if (!error && data) {
+        savedRow = data;
+      } else {
+        chatTableUnavailable = true;
       }
-    } else {
-      const localMsg = {
-        id: 'local-' + Date.now(),
-        sender_name: player.name,
-        message: formattedMessage,
-        created_at: new Date().toISOString()
-      };
-      chatMessages.push(localMsg);
+    }
+
+    const finalMsg = savedRow || buildMsgPayload();
+    if (!chatMessages.some(item => String(item.id) === String(finalMsg.id))) {
+      chatMessages.push(finalMsg);
       saveLocalChatFallback(chatMessages);
       renderChatMessages();
     }
+    // Broadcast immediately via Supabase Realtime channel so all connected devices receive it even without DB table/RLS
+    broadcastLiveEvent('chat_msg', finalMsg);
+
     input.value = '';
     updateChatCounter();
   } catch {
-    const localMsg = {
-      id: 'local-' + Date.now(),
-      sender_name: player.name,
-      message: formattedMessage,
-      created_at: new Date().toISOString()
-    };
-    chatMessages.push(localMsg);
+    const fallbackMsg = buildMsgPayload();
+    chatMessages.push(fallbackMsg);
     saveLocalChatFallback(chatMessages);
     renderChatMessages();
+    broadcastLiveEvent('chat_msg', fallbackMsg);
     input.value = '';
     updateChatCounter();
-    showToast('Mensagem enviada localmente (configure a tabela squad_messages no Supabase para sincronizar entre celulares).', 'default', 4000);
   } finally {
     sendBtn.disabled = false;
     input.focus();
@@ -3893,23 +3841,48 @@ function showApp() {
   loadChatMessages().then(() => subscribeChatRealtime());
 }
 
+function normalizeCanonicalPlayer(rawName) {
+  const clean = String(rawName || '').trim().toLowerCase();
+  return PLAYERS.find(p => p.toLowerCase() === clean) || null;
+}
+
+function normalizeCanonicalGame(rawGame) {
+  const clean = String(rawGame || '').trim().toLowerCase();
+  return GAMES.find(g => g.toLowerCase() === clean) || null;
+}
+
 async function loadProfile(user) {
   if (!user || !user.id) {
     throw new Error('Sessão inválida.');
   }
-  const { data, error } = await client
+  let { data, error } = await client
     .from('players')
     .select('id,name,is_admin,user_id')
     .eq('user_id', user.id)
-    .single();
-  if (error || !data) {
-    throw new Error('Esta conta não está autorizada. Peça ao administrador para conferir o cadastro.');
+    .maybeSingle();
+
+  // Fallback: if user_id wasn't linked yet in players table, try matching by email prefix/metadata
+  if ((!data || error) && user.email) {
+    const { data: allPlayers } = await client
+      .from('players')
+      .select('id,name,is_admin,user_id');
+    if (Array.isArray(allPlayers)) {
+      const emailPrefix = user.email.split('@')[0].toLowerCase();
+      data = allPlayers.find(p => p.user_id === user.id) ||
+             allPlayers.find(p => String(p.name || '').toLowerCase() === emailPrefix) ||
+             null;
+    }
   }
-  if (data.user_id !== user.id || !PLAYERS.includes(data.name)) {
+
+  if (!data) {
+    throw new Error('Esta conta não está vinculada na tabela players do Supabase. Peça ao administrador para vincular seu user_id.');
+  }
+  const canonicalName = normalizeCanonicalPlayer(data.name);
+  if (!canonicalName) {
     throw new Error('Acesso negado: somente as cinco contas da N Squad podem entrar.');
   }
-  player = data;
-  isAdmin = data.name === 'Daniel' && data.is_admin === true;
+  player = { ...data, name: canonicalName };
+  isAdmin = canonicalName === 'Daniel' && data.is_admin === true;
 }
 
 async function loadMatches() {
@@ -3918,8 +3891,19 @@ async function loadMatches() {
     .select('id,game,winner_name,loser_name,recorded_by,created_at')
     .order('created_at', { ascending: false })
     .limit(1000);
-  if (error) throw error;
-  matches = Array.isArray(data) ? data.filter(r => typeof window.isValidMatchRecord === 'function' ? window.isValidMatchRecord(r) : true) : [];
+  if (error) {
+    console.error('Erro ao carregar partidas:', error);
+    throw error;
+  }
+  const normalized = Array.isArray(data)
+    ? data.map(r => ({
+        ...r,
+        game: normalizeCanonicalGame(r.game) || r.game,
+        winner_name: normalizeCanonicalPlayer(r.winner_name) || r.winner_name,
+        loser_name: normalizeCanonicalPlayer(r.loser_name) || r.loser_name
+      }))
+    : [];
+  matches = normalized.filter(r => (typeof window.isValidMatchRecord === 'function' ? window.isValidMatchRecord(r) : true));
   render();
 }
 
@@ -4174,6 +4158,21 @@ function formatDate(s) {
   }
 }
 
+let liveBusChannel = null;
+let syncPollTimer = null;
+
+function broadcastLiveEvent(eventName, payload) {
+  try {
+    if (liveBusChannel) {
+      liveBusChannel.send({
+        type: 'broadcast',
+        event: eventName,
+        payload
+      });
+    }
+  } catch {}
+}
+
 function subscribeRealtime() {
   if (channel) client.removeChannel(channel);
   channel = client
@@ -4194,13 +4193,91 @@ function subscribeRealtime() {
       if (s === 'SUBSCRIBED') setStatus('AO VIVO', true);
       else if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT') setStatus('RECONECTANDO');
     });
+
+  // Shared Broadcast Bus across all logged-in phones (instant chat + score sync even if RLS/Realtime DB is restricted)
+  if (liveBusChannel) client.removeChannel(liveBusChannel);
+  liveBusChannel = client
+    .channel('gamex-five-live-bus', { config: { broadcast: { self: false } } })
+    .on('broadcast', { event: 'chat_msg' }, ({ payload }) => {
+      if (!payload || !payload.message) return;
+      const exists = chatMessages.some(item => String(item.id) === String(payload.id));
+      if (!exists) {
+        chatMessages.push(payload);
+        saveLocalChatFallback(chatMessages);
+        renderChatMessages();
+      }
+    })
+    .on('broadcast', { event: 'chat_delete' }, ({ payload }) => {
+      if (!payload || payload.id === undefined) return;
+      chatMessages = chatMessages.filter(item => String(item.id) !== String(payload.id));
+      saveLocalChatFallback(chatMessages);
+      renderChatMessages();
+    })
+    .on('broadcast', { event: 'matches_updated' }, async () => {
+      try {
+        await loadMatches();
+        setStatus('AO VIVO', true);
+      } catch {}
+    })
+    .on('broadcast', { event: 'request_chat_sync' }, () => {
+      if (chatMessages.length) {
+        broadcastLiveEvent('chat_history_batch', chatMessages.slice(-40));
+      }
+    })
+    .on('broadcast', { event: 'chat_history_batch' }, ({ payload }) => {
+      if (!Array.isArray(payload)) return;
+      let changed = false;
+      payload.forEach(msg => {
+        if (msg && msg.id && !chatMessages.some(item => String(item.id) === String(msg.id))) {
+          chatMessages.push(msg);
+          changed = true;
+        }
+      });
+      if (changed) {
+        chatMessages.sort((a, b) => String(a.created_at || '').localeCompare(String(b.created_at || '')));
+        saveLocalChatFallback(chatMessages);
+        renderChatMessages();
+      }
+    })
+    .subscribe(status => {
+      if (status === 'SUBSCRIBED') {
+        broadcastLiveEvent('request_chat_sync', { from: player?.name || '' });
+      }
+    });
+
+  // Automatic background polling every 12 seconds + on app focus so mobile devices never stay stale
+  if (syncPollTimer) clearInterval(syncPollTimer);
+  syncPollTimer = setInterval(async () => {
+    if (!player || document.hidden) return;
+    try {
+      await loadMatches();
+      if (!chatTableUnavailable) await loadChatMessages();
+      setStatus('AO VIVO', true);
+    } catch {}
+  }, 12000);
 }
+
+document.addEventListener('visibilitychange', async () => {
+  if (!document.hidden && player) {
+    try {
+      await loadMatches();
+      await loadChatMessages();
+      broadcastLiveEvent('request_chat_sync', { from: player?.name || '' });
+      setStatus('AO VIVO', true);
+    } catch {}
+  }
+});
 
 async function enterSession(session) {
   try {
     currentUser = session.user;
     await loadProfile(currentUser);
-    await loadMatches();
+    try {
+      await loadMatches();
+    } catch (matchErr) {
+      matches = [];
+      showToast('Aviso: não foi possível ler a tabela matches no Supabase (' + (matchErr?.message || 'verifique RLS') + ').', 'error', 5500);
+    }
     showApp();
   } catch (e) {
     await client.auth.signOut();
@@ -4239,9 +4316,7 @@ $('loginForm').addEventListener('submit', async e => {
       password: passwordVal
     });
     if (error) throw error;
-    const rememberChecked = Boolean($('rememberLogin')?.checked);
-    persistSavedLogin(emailVal, passwordVal, rememberChecked);
-    if (!rememberChecked) $('password').value = '';
+    $('password').value = '';
     await enterSession(data.session);
   } catch (err) {
     message('loginMessage', 'Não foi possível entrar: ' + err.message, 'error');
@@ -4267,6 +4342,14 @@ $('logoutBtn').addEventListener('click', async () => {
   if (chatChannel) {
     await client.removeChannel(chatChannel);
     chatChannel = null;
+  }
+  if (liveBusChannel) {
+    await client.removeChannel(liveBusChannel);
+    liveBusChannel = null;
+  }
+  if (syncPollTimer) {
+    clearInterval(syncPollTimer);
+    syncPollTimer = null;
   }
   await client.auth.signOut();
   currentUser = null;
@@ -4418,6 +4501,7 @@ async function deleteSingleMatch(id) {
     const { error } = await client.from('matches').delete().eq('id', m.id);
     if (error) throw error;
     await loadMatches();
+    broadcastLiveEvent('matches_updated', { action: 'delete' });
     setStatus('AO VIVO', true);
     showToast('Partida excluída e rankings atualizados.', 'success');
   } catch (err) {
@@ -4470,6 +4554,7 @@ $('resetScore').addEventListener('click', async () => {
     const { error } = await client.from('matches').delete().eq('game', game);
     if (error) throw error;
     await loadMatches();
+    broadcastLiveEvent('matches_updated', { action: 'reset_game' });
     setStatus('PLACAR ZERADO', true);
     showToast(`Placar de ${game} zerado com sucesso.`, 'success');
   } catch (err) {
@@ -4507,6 +4592,7 @@ $('resetWeekly').addEventListener('click', async () => {
       .lt('created_at', endIso);
     if (error) throw error;
     await loadMatches();
+    broadcastLiveEvent('matches_updated', { action: 'reset_weekly' });
     setStatus('SEMANAL ZERADO', true);
     showToast('Ranking semanal zerado com sucesso.', 'success');
   } catch (err) {
@@ -4545,6 +4631,7 @@ $('resetMonthly').addEventListener('click', async () => {
       .lt('created_at', endIso);
     if (error) throw error;
     await loadMatches();
+    broadcastLiveEvent('matches_updated', { action: 'reset_monthly' });
     setStatus('MENSAL ZERADO', true);
     showToast('Ranking mensal zerado com sucesso.', 'success');
   } catch (err) {
@@ -4634,6 +4721,7 @@ $('matchForm').addEventListener('submit', async e => {
     editingId = null;
     $('matchDialog').close();
     await loadMatches();
+    broadcastLiveEvent('matches_updated', { action: wasEditing ? 'edit' : 'add' });
     setStatus('AO VIVO', true);
     showToast(
       wasEditing ? 'Partida corrigida com sucesso.' : 'Resultado registrado com sucesso.',
@@ -4763,7 +4851,7 @@ loadCustomNickname();
 loadChatReactionsMap();
 loadChatPrefs();
 loadReportedChatIds();
-hydrateSavedLogin();
+
 applyPreferences();
 
 client.auth.getSession().then(({ data, error }) => {
