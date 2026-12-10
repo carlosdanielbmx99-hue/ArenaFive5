@@ -1,5 +1,5 @@
 
-name: Gerar APK ARENA DOS 5
+name: Build Mobile GAMEX FIVE
 
 on:
   workflow_dispatch:
@@ -7,12 +7,15 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  build-android:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar arquivos
+      - name: Baixar projeto
         uses: actions/checkout@v4
 
       - name: Configurar Node
@@ -24,7 +27,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - name: Instalar dependências
         run: npm install
@@ -32,12 +35,9 @@ jobs:
       - name: Preparar arquivos do aplicativo
         run: |
           mkdir -p www
-          cp index.html www/
-          cp manifest.webmanifest www/
-          cp sw.js www/
-          cp icon.svg www/
+          cp index.html manifest.webmanifest icon.svg sw.js www/
 
-      - name: Preparar Android
+      - name: Configurar Capacitor
         run: |
           npx cap add android
           npx cap sync android
@@ -51,6 +51,7 @@ jobs:
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
-          name: ARENA-DOS-5-1.0-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: GAMEX-FIVE-APK
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
           
